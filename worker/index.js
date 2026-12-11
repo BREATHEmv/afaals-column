@@ -5,9 +5,28 @@
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
 
+// Create the table on first use, so no separate migration step is needed.
+let ready;
+function setup(env) {
+  ready ??= env.DB.batch([
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS comments (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      post TEXT NOT NULL,
+      name TEXT NOT NULL,
+      email TEXT,
+      body TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending',
+      created_at TEXT NOT NULL
+    )`),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS comments_post ON comments (post, status)'),
+  ]).catch((e) => { ready = undefined; throw e; });
+  return ready;
+}
+
 async function listComments(request, env) {
   const post = new URL(request.url).searchParams.get('post');
   if (!post || !env.DB) return json([]);
+  await setup(env);
   const { results } = await env.DB.prepare(
     "SELECT name, body, created_at FROM comments WHERE post = ? AND status = 'approved' ORDER BY created_at",
   ).bind(post).all();
@@ -24,6 +43,7 @@ async function addComment(request, env) {
   const email = String(d.email ?? '').trim().slice(0, 200) || null;
   const post = String(d.post ?? '').trim().slice(0, 200);
   if (!name || !body || !post) return json({ error: 'missing fields' }, 400);
+  await setup(env);
   await env.DB.prepare(
     "INSERT INTO comments (post, name, email, body, status, created_at) VALUES (?, ?, ?, ?, 'pending', ?)",
   ).bind(post, name, email, body, new Date().toISOString()).run();

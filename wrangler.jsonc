@@ -11,7 +11,9 @@
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
-  }
-  // Comments: once the D1 database exists, add
-  // "d1_databases": [{ "binding": "DB", "database_name": "afaals-column-comments", "database_id": "<id>" }]
+  },
+  // Reader comments (table is created by the worker on first use; see migrations/0001_comments.sql)
+  "d1_databases": [
+    { "binding": "DB", "database_name": "afaals-column-comments", "database_id": "8fd09693-487d-4c2d-8d0a-744cabfce3c3" }
+  ]
 }
