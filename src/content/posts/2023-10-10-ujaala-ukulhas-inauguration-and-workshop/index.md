@@ -1,7 +1,7 @@
 ---
-title: "Ujaalaa Ukulhas – Inauguration and Workshop"
+title: "Ujaala Ukulhas – Inauguration and Workshop"
 slug: ujaala-ukulhas-inauguration-and-workshop
-date: 2022-10-10T17:00:00+05:00
+date: 2023-10-10T17:00:00+05:00
 author: Ahmed Afaal
 lang: en
 category: Ujaala Ukulhas
@@ -19,4 +19,4 @@ The Ujaala Ukulhas project was officially inaugurated by Mr. Ahmed Afaal. His sp
 
 To determine the practical actions the community decides to undertake under the Ujaala Ukulhas project, a workshop was held on the night of October 7, 2022, at 8:15 PM. During this session, attended by all participants of the inaugural ceremony, Mr. Afaal delivered a presentation on identifying and shaping actionable tasks. The central premise of his presentation was that under a decentralized system, rather than waiting for large-scale national policies to be implemented, the participants of the workshop should identify micro-policies at both the island and individual levels, underscoring the critical importance of empowering citizens to implement those policies themselves. In this regard, Afaal highlighted that rather than relying on the "bigger policies" the shifting policies at the national level, transitions would be faster and more prosperous if the "small policies" were pursued, by identifying policies needed at the island and individual levels and implementing them with public participation. He also noted that, as a result, its influence would eventually reach those who shape the "larger policies" in the future.
 
-Accordingly, the participants of the meeting were divided into groups to identify these "small policies" to ensure the success of the "Ujaalaa Ukulhas" initiative. The goals set to be achieved in this practical project were the very things desired by the citizens in the aforementioned meeting.
+Accordingly, the participants of the meeting were divided into groups to identify these "small policies" to ensure the success of the "Ujaala Ukulhas" initiative. The goals set to be achieved in this practical project were the very things desired by the citizens in the aforementioned meeting.

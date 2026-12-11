@@ -1,13 +1,13 @@
 ---
 title: "އުޖާލާ އުކުޅަސް - އިފްތިތާޙް ކުރުމާ މަސައްކަތު ބައްދަލުވުން"
 slug: ujaala-ukulhas-inauguration-and-workshop-dv
-date: 2022-10-10T17:00:00+05:00
+date: 2023-10-10T17:00:00+05:00
 author: އަޙްމަދު އަފްޢާލް
 lang: dv
 category: Ujaala Ukulhas
 categoryLabel: އުޖާލާ އުކުޅަސް
 tags: []
-cover: ../2022-10-10-ujaala-ukulhas-inauguration-and-workshop/workshop-participants-2022-10-07.jpg
+cover: ../2023-10-10-ujaala-ukulhas-inauguration-and-workshop/workshop-participants-2022-10-07.jpg
 coverCaption: 7 އޮކްޓޫބަރު 2022 - މަސައްކަތު ބައްދަލުވުމުގެ ހުރިހާ ބައިވެރިން
 translationOf: ujaala-ukulhas-inauguration-and-workshop
 comments: true
