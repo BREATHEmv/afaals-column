@@ -129,9 +129,13 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .home .pair.solo .t{font-size:clamp(30px,3.6vw,42px)}
 .home .pair .rule{background:var(--rule)}
 .pair-side{display:flex;flex-direction:column;gap:10px}
-.contents{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:32px 0 64px;border-top:1px solid var(--ink)}
-.contents .item{display:flex;flex-direction:column;gap:18px}
-.contents .item a{display:flex;flex-direction:column;gap:8px}
+.contents{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px;row-gap:0;padding:32px 0 24px;border-top:1px solid var(--ink)}
+/* Each card spans six shared rows (label, title, date for English, then for Dhivehi),
+   so labels, titles, dates and the dividing lines line up across a whole row of cards. */
+.contents .item{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;padding-bottom:40px}
+.contents .item a{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:8px;align-content:start}
+.contents .item a>*{align-self:start}
+.contents .item a+a{margin-top:0}
 .contents .t{font-size:21px}
 .contents [lang=dv] .t{font-size:19px}
 .contents .item a+a{padding-top:16px;border-top:1px solid var(--rule)}
