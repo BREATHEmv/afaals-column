@@ -1,6 +1,7 @@
 ---
-interface Props { postId: string; lang?: string }
-const { postId, lang = 'en' } = Astro.props;
+import { dateLabel } from '../lib';
+interface Props { postId: string; lang?: string; old?: { name: string; date: Date; body: string }[] }
+const { postId, lang = 'en', old = [] } = Astro.props;
 const dv = lang === 'dv';
 const t = dv
   ? { h: 'ޚިޔާލު', note: 'ތިބާގެ ޚިޔާލު ހިއްސާކުރައްވާ. އީމެއިލް ފާޅުކުރެވިގެނެއް ނުދާނެ. ޚިޔާލުތައް ފެންނާނީ ބަލައި ފާސްކުރުމަށްފަހުއެވެ.', name: 'ނަން', email: 'އީމެއިލް (ލާޒިމެއް ނޫން)', body: 'ޚިޔާލު', send: 'ފޮނުވާ',
@@ -12,6 +13,12 @@ const t = dv
   <div class="in">
     <h2>{t.h}</h2>
     <p class="note">{t.note}</p>
+    {old.length > 0 && (
+      <ul class="clist old">
+        {old.map((c) => <li><b>{c.name}</b><time datetime={c.date.toISOString()}>{dateLabel(c.date, lang)}</time><p>{c.body}</p></li>)}
+      </ul>
+    )}
+    <ul class="clist"></ul>
     <form class="cform">
       <div class="row">
         <label>{t.name}<input name="name" autocomplete="name" required maxlength="80"></label>
@@ -22,13 +29,12 @@ const t = dv
       <button type="submit">{t.send}</button>
       <p class="msg" aria-live="polite"></p>
     </form>
-    <ul class="clist"></ul>
   </div>
 </section>
 <script>
   const sec = document.getElementById('comments')!;
   const post = sec.dataset.post!;
-  const list = sec.querySelector('.clist')!;
+  const list = sec.querySelector('.clist:not(.old)')!;
   const form = sec.querySelector('form')!;
   const msg = sec.querySelector('.msg')!;
   const fmt = new Intl.DateTimeFormat(sec.lang === 'dv' ? 'dv-MV' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });

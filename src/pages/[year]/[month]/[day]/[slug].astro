@@ -33,7 +33,7 @@ const description = (post.body ?? '').replace(/\s+/g, ' ').trim().slice(0, 160);
         ? <a href={postUrl(other)} lang="dv" dir="rtl">ދިވެހިން ކިޔާލާ</a>
         : <a href={postUrl(other)} lang="en" dir="ltr">Read in English</a>)}
     </div>
-    {d.cover && (
+    {d.cover && d.coverOnPage && (
       <figure>
         <Image src={d.cover} alt={d.coverCaption ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 800px) 100vw, 760px" />
         {d.coverCaption && <figcaption>{d.coverCaption}</figcaption>}
@@ -44,5 +44,5 @@ const description = (post.body ?? '').replace(/\s+/g, ' ').trim().slice(0, 160);
     {d.tags.length > 0 && <ul class="tags">{d.tags.map((t) => <li><span>{t}</span></li>)}</ul>}
     {next && <a class="next" href={postUrl(next)}><small>{dv ? `${d.categoryLabel ?? d.category}: ދެން ކިޔާލާ` : `Next in ${d.category}`}</small><strong>{next.data.title}</strong></a>}
   </article>
-  {d.comments && <Comments postId={post.id} lang={d.lang} />}
+  {d.comments && <Comments postId={post.id} lang={d.lang} old={d.oldComments} />}
 </Base>

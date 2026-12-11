@@ -18,8 +18,13 @@ const posts = defineCollection({
       tags: z.array(z.string()).default([]),
       cover: image().optional(),
       coverCaption: z.string().optional(),
+      coverOnPage: z.boolean().default(true),
       oldUrl: z.string().url().optional(),
       comments: z.boolean().default(true),
+      // Comments carried over from the old WordPress site, shown as they were.
+      oldComments: z
+        .array(z.object({ name: z.string(), date: z.coerce.date(), body: z.string() }))
+        .default([]),
       audio: z.string().optional(),
       video: z.string().optional(),
       draft: z.boolean().default(false),
