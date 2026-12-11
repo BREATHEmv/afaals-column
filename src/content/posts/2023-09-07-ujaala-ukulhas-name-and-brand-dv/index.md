@@ -1,13 +1,13 @@
 ---
 title: "އުޖާލާ އުކުޅަސް- ނަމާއި މަރުކާ"
 slug: ujaala-ukulhas-name-and-brand-dv
-date: 2026-12-11T19:00:00+05:00
+date: 2023-09-07T17:00:00+05:00
 author: އަޙްމަދު އަފްޢާލް
 lang: dv
 category: Ujaala Ukulhas
 categoryLabel: އުޖާލާ އުކުޅަސް
 tags: []
-cover: ../2026-12-11-ujaala-ukulhas-name-and-brand/ujaala-ukulhas-logo.jpg
+cover: ../2023-09-07-ujaala-ukulhas-name-and-brand/ujaala-ukulhas-logo.jpg
 coverCaption: އުޖާލާ އުކުޅަހުގެ މަރުކާ
 translationOf: ujaala-ukulhas-name-and-brand
 comments: true

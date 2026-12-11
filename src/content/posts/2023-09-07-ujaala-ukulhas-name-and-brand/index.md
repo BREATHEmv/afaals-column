@@ -1,7 +1,7 @@
 ---
 title: "Ujaalaa Ukulhas – Name and Brand"
 slug: ujaala-ukulhas-name-and-brand
-date: 2026-12-11T19:00:00+05:00
+date: 2023-09-07T17:00:00+05:00
 author: Ahmed Afaal
 lang: en
 category: Ujaala Ukulhas
