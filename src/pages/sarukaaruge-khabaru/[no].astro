@@ -1,0 +1,210 @@
+---
+import Base from '../../layouts/Base.astro';
+import Comments from '../../components/Comments.astro';
+import { issues, issueDate, issueUrl, pageSrc, pdfUrl, PAGE_W, PAGE_H, type Issue } from '../../data/khabaru';
+
+export function getStaticPaths() {
+  return issues.map((issue, i) => ({
+    params: { no: `no-${issue.no}` },
+    props: { issue, older: issues[i - 1], newer: issues[i + 1] },
+  }));
+}
+interface Props { issue: Issue; older?: Issue; newer?: Issue }
+const { issue, older, newer } = Astro.props;
+const pages = Array.from({ length: issue.pages }, (_, k) => k + 1);
+const title = `Sarukaaruge Khabaru No ${issue.no}`;
+---
+<Base title={`${title}, ${issueDate(issue)} · Afaal's Column`} description={`${title}, ${issue.hijri} (${issueDate(issue)}). The Maldives government newspaper, scanned and readable page by page.`} image={pageSrc(issue, 1, true)}>
+  <div class="issue">
+    <header class="issue-head">
+      <a class="kicker" href="/sarukaaruge-khabaru/">Sarukaaruge Khabaru <span lang="dv" dir="rtl">ސަރުކާރުގެ ޚަބަރު</span></a>
+      <h1>No {issue.no}</h1>
+      <p class="meta"><time datetime={issue.date}>{issueDate(issue)}</time><span>{issue.hijri}</span><span>{issue.pages} pages</span><a href={pdfUrl(issue)} download>Download the original PDF</a></p>
+    </header>
+
+    <section class="reader" data-pages={issue.pages} aria-label={`${title}, page reader`}>
+      <div class="controls">
+        <button type="button" class="turn t-next" aria-label="Next page"><span aria-hidden="true">←</span> Next</button>
+        <span class="where" aria-live="polite">Page 1 of {issue.pages}</span>
+        <button type="button" class="turn t-prev" aria-label="Previous page">Back <span aria-hidden="true">→</span></button>
+      </div>
+      <!-- Wide screens: an open newspaper with two pages side by side, read right to left -->
+      <div class="book" data-state="closed-front">
+        <div class="slot left"><img alt="" width={PAGE_W} height={PAGE_H} /></div>
+        <div class="slot right"><img alt="" width={PAGE_W} height={PAGE_H} /></div>
+        <div class="leaf" hidden><div class="face front"><img alt="" /></div><div class="face back"><img alt="" /></div></div>
+        <button class="hit hit-left" type="button" aria-label="Next page"></button>
+        <button class="hit hit-right" type="button" aria-label="Previous page"></button>
+      </div>
+      <!-- Phones: one page at a time, swipe to turn (right to left, like the paper) -->
+      <ol class="strip" dir="rtl">
+        {pages.map((p) => (
+          <li><button type="button" class="zoomable" data-page={p} aria-label={`Page ${p}, tap to zoom`}><img src={pageSrc(issue, p)} alt={`Page ${p}`} width={PAGE_W} height={PAGE_H} loading={p === 1 ? 'eager' : 'lazy'} decoding="async" /></button></li>
+        ))}
+      </ol>
+      <ol class="thumbs" dir="rtl">
+        {pages.map((p) => (
+          <li><button type="button" data-page={p} aria-label={`Go to page ${p}`}><img src={pageSrc(issue, p, true)} alt="" width={PAGE_W / 4} height={PAGE_H / 4} loading="lazy" decoding="async" /><span>{p}</span></button></li>
+        ))}
+      </ol>
+      <p class="hint">Click or tap a page to zoom in. Use the arrow keys to turn pages.</p>
+    </section>
+
+    <dialog class="zoom" aria-label="Zoomed page">
+      <div class="zoom-bar">
+        <span class="zoom-where"></span>
+        <button type="button" data-z="-1" aria-label="Zoom out">−</button>
+        <button type="button" data-z="1" aria-label="Zoom in">+</button>
+        <button type="button" class="zoom-close" aria-label="Close" autofocus>Close ✕</button>
+      </div>
+      <div class="zoom-view"><img alt="" /></div>
+    </dialog>
+
+    <div class="issue-about">
+      <p>This issue of Sarukaaruge Khabaru is dated {issue.hijri}, which corresponds to {issueDate(issue)}. It was an official newspaper published by the Government of the Maldives to keep Maldivians abreast of the Second World War, along with other news and announcements.</p>
+      <p>The digital copy is made from the collection of all available issues published by the late Mr Ali Hussain of Novelty.</p>
+    </div>
+
+    <nav class="issue-nav" aria-label="Other issues">
+      {older ? <a href={issueUrl(older)} class="older"><small>Previous issue</small><strong>No {older.no}</strong><span>{issueDate(older)}</span></a> : <span></span>}
+      <a href="/sarukaaruge-khabaru/" class="all"><small>The archive</small><strong>All {issues.length} issues</strong></a>
+      {newer ? <a href={issueUrl(newer)} class="newer"><small>Next issue</small><strong>No {newer.no}</strong><span>{issueDate(newer)}</span></a> : <span></span>}
+    </nav>
+  </div>
+  <Comments postId={`sarukaaruge-khabaru-no-${issue.no}`} />
+</Base>
+
+<script>
+  const reader = document.querySelector<HTMLElement>('.reader')!;
+  const n = Number(reader.dataset.pages);
+  const no = location.pathname.match(/no-(\d+)/)![1];
+  const src = (p: number) => `/khabaru/${no}/${String(p).padStart(2, '0')}.webp`;
+  const book = reader.querySelector<HTMLElement>('.book')!;
+  const left = book.querySelector<HTMLImageElement>('.left img')!;
+  const right = book.querySelector<HTMLImageElement>('.right img')!;
+  const leaf = book.querySelector<HTMLElement>('.leaf')!;
+  const front = leaf.querySelector<HTMLImageElement>('.front img')!;
+  const back = leaf.querySelector<HTMLImageElement>('.back img')!;
+  const strip = reader.querySelector<HTMLElement>('.strip')!;
+  const where = reader.querySelector<HTMLElement>('.where')!;
+  const thumbs = [...reader.querySelectorAll<HTMLButtonElement>('.thumbs button')];
+  const wide = matchMedia('(min-width: 900px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // The paper is read right to left. Spread 0 is the front page alone (on the left of the spine).
+  // Spread k shows page 2k on the right and 2k+1 on the left.
+  const spreads = Math.floor(n / 2) + 1;
+  const pagesOf = (s: number) => (s === 0 ? { r: 0, l: 1 } : { r: 2 * s, l: 2 * s + 1 <= n ? 2 * s + 1 : 0 });
+  let spread = 0;
+  let page = 1; // phone view
+  let busy = false;
+
+  const set = (img: HTMLImageElement, p: number) => {
+    if (p) { img.src = src(p); img.alt = `Page ${p}`; img.dataset.page = String(p); img.hidden = false; }
+    else { img.removeAttribute('src'); img.hidden = true; delete img.dataset.page; }
+  };
+  const preload = (p: number) => { if (p >= 1 && p <= n) new Image().src = src(p); };
+
+  function label() {
+    if (wide.matches) {
+      const { r, l } = pagesOf(spread);
+      const shown = [r, l].filter(Boolean).sort((a, b) => a - b);
+      where.textContent = shown.length === 2 ? `Pages ${shown[0]}–${shown[1]} of ${n}` : `Page ${shown[0]} of ${n}`;
+      thumbs.forEach((t) => t.classList.toggle('on', shown.includes(Number(t.dataset.page))));
+    } else {
+      where.textContent = `Page ${page} of ${n}`;
+      thumbs.forEach((t) => t.classList.toggle('on', Number(t.dataset.page) === page));
+    }
+    reader.querySelector<HTMLButtonElement>('.turn.t-next')!.disabled = wide.matches ? spread >= spreads - 1 : page >= n;
+    reader.querySelector<HTMLButtonElement>('.turn.t-prev')!.disabled = wide.matches ? spread <= 0 : page <= 1;
+  }
+
+  function show(s: number) {
+    spread = s;
+    const { r, l } = pagesOf(s);
+    set(right, r); set(left, l);
+    book.dataset.state = s === 0 ? 'closed-front' : !l ? 'closed-back' : 'open';
+    const next = pagesOf(s + 1), prev = pagesOf(s - 1);
+    [next.r, next.l, prev.r, prev.l].forEach(preload);
+    label();
+  }
+
+  // Turn one leaf with a 3D flip around the spine.
+  function turn(dir: 1 | -1) {
+    const target = spread + dir;
+    if (busy || target < 0 || target >= spreads) return;
+    if (reduced.matches) return show(target);
+    const cur = pagesOf(spread), nxt = pagesOf(target);
+    busy = true;
+    if (dir === 1) {
+      // lift the left page and lay it down on the right
+      leaf.className = 'leaf from-left';
+      set(front, cur.l); set(back, nxt.r);
+      set(left, nxt.l);
+    } else {
+      leaf.className = 'leaf from-right';
+      set(front, cur.r); set(back, nxt.l);
+      set(right, nxt.r);
+    }
+    book.dataset.state = target === 0 ? 'closed-front' : !nxt.l ? 'closed-back' : 'open';
+    leaf.hidden = false;
+    void leaf.offsetWidth;
+    leaf.classList.add('go');
+    const done = () => { leaf.hidden = true; leaf.className = 'leaf'; busy = false; show(target); };
+    leaf.addEventListener('transitionend', done, { once: true });
+    setTimeout(() => busy && done(), 1200);
+  }
+
+  function goPage(p: number) {
+    p = Math.min(n, Math.max(1, p));
+    if (wide.matches) show(Math.floor(p / 2));
+    else strip.children[p - 1]?.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'nearest', inline: 'start' });
+  }
+
+  // Bring the whole reader into view the first time someone starts turning pages.
+  const fit = () => { const r = reader.getBoundingClientRect(); if (r.top < -4 || r.bottom > innerHeight + 4) reader.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' }); };
+  const next = () => (wide.matches ? (fit(), turn(1)) : goPage(page + 1));
+  const prev = () => (wide.matches ? (fit(), turn(-1)) : goPage(page - 1));
+  reader.querySelector('.turn.t-next')!.addEventListener('click', next);
+  reader.querySelector('.turn.t-prev')!.addEventListener('click', prev);
+  thumbs.forEach((t) => t.addEventListener('click', () => goPage(Number(t.dataset.page))));
+
+  // Phone strip: track which page is in view.
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { page = [...strip.children].indexOf(e.target) + 1; label(); }
+  }, { root: strip, threshold: 0.6 });
+  [...strip.children].forEach((li) => io.observe(li));
+  wide.addEventListener('change', () => (wide.matches ? show(Math.floor(page / 2)) : goPage(pagesOf(spread).r || 1)));
+
+  // Zoom
+  const dlg = document.querySelector<HTMLDialogElement>('.zoom')!;
+  const zimg = dlg.querySelector('img')!;
+  const zview = dlg.querySelector<HTMLElement>('.zoom-view')!;
+  let z = 1;
+  const applyZoom = () => { zimg.style.width = `${z * 100}%`; };
+  function openZoom(p: number) {
+    zimg.src = src(p); zimg.alt = `Page ${p}, zoomed`;
+    dlg.querySelector('.zoom-where')!.textContent = `Page ${p} of ${n}`;
+    z = wide.matches ? 1 : 1.6; applyZoom();
+    dlg.showModal(); zview.scrollTo(0, 0);
+    if (!wide.matches) zview.scrollLeft = zview.scrollWidth; // start at the top right, where Dhivehi text begins
+  }
+  dlg.querySelectorAll<HTMLButtonElement>('[data-z]').forEach((b) => b.addEventListener('click', () => {
+    z = Math.min(4, Math.max(1, z + Number(b.dataset.z) * 0.5)); applyZoom();
+  }));
+  dlg.querySelector('.zoom-close')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  [left, right].forEach((img) => img.addEventListener('click', () => img.dataset.page && openZoom(Number(img.dataset.page))));
+  strip.querySelectorAll<HTMLButtonElement>('.zoomable').forEach((b) => b.addEventListener('click', () => openZoom(Number(b.dataset.page))));
+  // Clicking the outer edge of a page turns it (left edge = next, right edge = back).
+  book.querySelector('.hit-left')!.addEventListener('click', next);
+  book.querySelector('.hit-right')!.addEventListener('click', prev);
+
+  document.addEventListener('keydown', (e) => {
+    if (dlg.open || (e.target as HTMLElement).closest('input,textarea')) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); next(); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); prev(); }
+  });
+
+  show(0);
+</script>
