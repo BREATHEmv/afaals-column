@@ -15,8 +15,11 @@ Post URLs keep the old WordPress pattern, `/YYYY/MM/DD/slug/`, so existing links
     npm install
     npm run dev
 
-## Cloudflare Pages
+## Cloudflare
 
-- Build command: `npm run build`, output directory: `dist`.
-- Comments: create a D1 database, run `migrations/0001_comments.sql` on it, and bind it to the Pages project as `DB`.
+Deployed as a Cloudflare Worker with static assets (`wrangler.jsonc`), built from `main` by Workers Builds:
+build command `npm run build`, deploy command `npx wrangler deploy`.
+
+- `worker/index.js` serves `dist/` and handles `/api/comments`.
+- Comments: create a D1 database, run `migrations/0001_comments.sql` on it, and add it to `wrangler.jsonc` as `DB`.
   New comments are saved as `pending`; set `status = 'approved'` to show one.
