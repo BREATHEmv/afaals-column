@@ -1,6 +1,6 @@
 # Afaal's Column
 
-Source for ahmedafaal.net, built with [Astro](https://astro.build) and hosted on Cloudflare Pages.
+Source for afaal.net (moving from the old WordPress blog at ahmedafaal.net), built with [Astro](https://astro.build) and hosted on Cloudflare Workers.
 
 ## Adding a post
 

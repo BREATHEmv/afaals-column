@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://ahmedafaal.net',
+  site: 'https://afaal.net',
   trailingSlash: 'always',
 });
