@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { issues, issueDate, issueUrl, pageSrc, PAGE_W, PAGE_H } from '../../data/khabaru';
+const years = [...new Set(issues.map((i) => i.date.slice(0, 4)))];
+const totalPages = issues.reduce((a, i) => a + i.pages, 0);
+---
+<Base title="Sarukaaruge Khabaru, 1943–1946 · Afaal's Column" description="Every surviving issue of Sarukaaruge Khabaru, the Maldives government newspaper of the Second World War years, scanned and readable page by page." image={pageSrc(issues[0], 1, true)}>
+  <header class="ark-head">
+    <div class="ark-title">
+      <p class="ark-kick">The archive · 1943–1946</p>
+      <h1>Sarukaaruge Khabaru</h1>
+      <p class="ark-dv dvh" lang="dv" dir="rtl">ސަރުކާރުގެ ޚަބަރު</p>
+    </div>
+    <div class="ark-intro">
+      <p>Sarukaaruge Khabaru was the official newspaper of the Government of the Maldives. It began in June 1943 to bring Maldivians news of the Second World War, and went on to carry other news and announcements from home and abroad.</p>
+      <p>These digital copies come from the full collection of surviving issues published by the late Mr Ali Hussain of Novelty, which was on sale for some time. Open any issue to read it like a newspaper in your hands, page by page, or download the original scan.</p>
+      <ul class="ark-stats"><li><b>{issues.length}</b> issues</li><li><b>{totalPages}</b> pages</li><li><b>{years.length}</b> years</li></ul>
+    </div>
+  </header>
+  <main class="ark">
+    {years.map((y) => {
+      const list = issues.filter((i) => i.date.startsWith(y));
+      return (
+        <section class="ark-year">
+          <h2><span>{y}</span><small>{list.length} {list.length === 1 ? 'issue' : 'issues'}</small></h2>
+          <ul class="shelf">
+            {list.map((i) => (
+              <li>
+                <a href={issueUrl(i)}>
+                  <span class="paper"><img src={pageSrc(i, 1, true)} alt={`Front page of Sarukaaruge Khabaru No ${i.no}`} width={PAGE_W / 4} height={PAGE_H / 4} loading="lazy" decoding="async" /></span>
+                  <strong>No {i.no}</strong>
+                  <span class="d">{issueDate(i)}</span>
+                  <span class="h">{i.hijri}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
+  </main>
+</Base>
