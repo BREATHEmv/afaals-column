@@ -21,3 +21,16 @@ export function longDate(d: Date) {
 export function readMinutes(text = '') {
   return Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 230));
 }
+
+const DV_MONTHS = ['ޖެނުއަރީ', 'ފެބްރުއަރީ', 'މާރިޗު', 'އޭޕްރިލް', 'މެއި', 'ޖޫން', 'ޖުލައި', 'އޯގަސްޓު', 'ސެޕްޓެމްބަރު', 'އޮކްޓޫބަރު', 'ނޮވެމްބަރު', 'ޑިސެމްބަރު'];
+
+export function dateLabel(d: Date, lang: string) {
+  if (lang !== 'dv') return longDate(d);
+  const { year, month, day } = dateParts(d);
+  return `${Number(day)} ${DV_MONTHS[Number(month) - 1]} ${year}`;
+}
+
+export function readLabel(text: string | undefined, lang: string) {
+  const n = readMinutes(text);
+  return lang === 'dv' ? `ކިޔުމަށް ${n} މިނެޓު` : `${n} min read`;
+}

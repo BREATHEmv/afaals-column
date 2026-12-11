@@ -13,6 +13,8 @@ const posts = defineCollection({
       author: z.string().default('Ahmed Afaal'),
       lang: z.enum(['en', 'dv']).default('en'),
       category: z.string(),
+      categoryLabel: z.string().optional(),
+      translationOf: z.string().optional(),
       tags: z.array(z.string()).default([]),
       cover: image().optional(),
       coverCaption: z.string().optional(),

@@ -3,17 +3,18 @@ import { getCollection, render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../../../layouts/Base.astro';
 import Comments from '../../../../components/Comments.astro';
-import { dateParts, longDate, postUrl, readMinutes } from '../../../../lib';
+import { dateParts, dateLabel, postUrl, readLabel } from '../../../../lib';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +a.data.date - +b.data.date);
   return posts.map((post, i) => {
-    const next = posts.slice(i + 1).find((p) => p.data.category === post.data.category);
-    return { params: { ...dateParts(post.data.date), slug: post.id }, props: { post, next } };
+    const next = posts.slice(i + 1).find((p) => p.data.category === post.data.category && p.data.lang === post.data.lang);
+    const other = posts.find((p) => p.id === post.data.translationOf || p.data.translationOf === post.id);
+    return { params: { ...dateParts(post.data.date), slug: post.id }, props: { post, next, other } };
   });
 }
 
-const { post, next } = Astro.props;
+const { post, next, other } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
 const dv = d.lang === 'dv';
@@ -22,12 +23,15 @@ const description = (post.body ?? '').replace(/\s+/g, ' ').trim().slice(0, 160);
 ---
 <Base title={`${d.title} · Afaal's Column`} description={description} image={og} lang={d.lang}>
   <article class="post" lang={d.lang} dir={dv ? 'rtl' : 'ltr'}>
-    <span class="kicker">{d.category}</span>
+    <span class="kicker">{d.categoryLabel ?? d.category}</span>
     <h1>{d.title}</h1>
     <div class="meta">
       <span>{d.author}</span>
-      <time datetime={d.date.toISOString()}>{longDate(d.date)}</time>
-      <span>{readMinutes(post.body)} min read</span>
+      <time datetime={d.date.toISOString()}>{dateLabel(d.date, d.lang)}</time>
+      <span>{readLabel(post.body, d.lang)}</span>
+      {other && (other.data.lang === 'dv'
+        ? <a href={postUrl(other)} lang="dv" dir="rtl">ދިވެހިން ކިޔާލާ</a>
+        : <a href={postUrl(other)} lang="en" dir="ltr">Read in English</a>)}
     </div>
     {d.cover && (
       <figure>
@@ -38,7 +42,7 @@ const description = (post.body ?? '').replace(/\s+/g, ' ').trim().slice(0, 160);
     {d.audio && <audio controls preload="none" src={d.audio} style="width:100%;margin:0 0 24px"></audio>}
     <div class="body"><Content /></div>
     {d.tags.length > 0 && <ul class="tags">{d.tags.map((t) => <li><span>{t}</span></li>)}</ul>}
-    {next && <a class="next" href={postUrl(next)}><small>Next in {d.category}</small><strong>{next.data.title}</strong></a>}
+    {next && <a class="next" href={postUrl(next)}><small>{dv ? `${d.categoryLabel ?? d.category}: ދެން ކިޔާލާ` : `Next in ${d.category}`}</small><strong>{next.data.title}</strong></a>}
   </article>
-  {d.comments && <Comments postId={post.id} />}
+  {d.comments && <Comments postId={post.id} lang={d.lang} />}
 </Base>

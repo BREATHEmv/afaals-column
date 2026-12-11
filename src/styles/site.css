@@ -61,3 +61,9 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .clist b{font-size:15px}.clist time{font-size:13px;color:var(--soft);margin-inline-start:8px}
 .clist p{margin:6px 0 0;white-space:pre-wrap}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
+
+/* Thaana overrides: MV Waheed for headings, Faruma for text */
+[lang=dv] .kicker,[lang=dv] .meta,[lang=dv] figcaption,[lang=dv] .note,[lang=dv] .cform button,[lang=dv] .cform input,[lang=dv] .cform textarea{font-family:'Faruma','Noto Sans Thaana',sans-serif}
+.post[lang=dv] h1,.card[lang=dv] h2,.comments[lang=dv] h2,[lang=dv] .next strong{font-family:'MV Waheed','Noto Sans Thaana',sans-serif;font-weight:400;letter-spacing:0}
+.post[lang=dv] .body{font-size:19px;line-height:2}
+.comments[lang=dv] .cform button{justify-self:end}
