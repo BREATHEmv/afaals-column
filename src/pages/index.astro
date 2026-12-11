@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { postUrl, longDate } from '../lib';
+const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Afaal's Column">
+  <p class="intro">Essays, vlogs and narrated posts by Ahmed Afaal, in English and Dhivehi.</p>
+  <main class="feed">
+    {posts.map((p) => (
+      <a class="card" href={postUrl(p)} lang={p.data.lang} dir={p.data.lang === 'dv' ? 'rtl' : 'ltr'}>
+        {p.data.cover && <Image src={p.data.cover} alt="" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 400px" />}
+        <div class="in">
+          <small>{p.data.category} · {longDate(p.data.date)}</small>
+          <h2>{p.data.title}</h2>
+        </div>
+      </a>
+    ))}
+  </main>
+</Base>

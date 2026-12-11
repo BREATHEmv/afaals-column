@@ -1,0 +1,61 @@
+---
+interface Props { postId: string }
+const { postId } = Astro.props;
+---
+<section class="comments" id="comments" data-post={postId}>
+  <div class="in">
+    <h2>Comments</h2>
+    <p class="note">Share your thoughts. Your email is never shown, and comments appear after a quick review.</p>
+    <form class="cform">
+      <div class="row">
+        <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
+        <label>Email (optional)<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+      </div>
+      <label>Comment<textarea name="body" required maxlength="5000"></textarea></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Post comment</button>
+      <p class="msg" aria-live="polite"></p>
+    </form>
+    <ul class="clist"></ul>
+  </div>
+</section>
+<script>
+  const sec = document.getElementById('comments')!;
+  const post = sec.dataset.post!;
+  const list = sec.querySelector('.clist')!;
+  const form = sec.querySelector('form')!;
+  const msg = sec.querySelector('.msg')!;
+  const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  function item(c: { name: string; body: string; created_at: string }) {
+    const li = document.createElement('li');
+    const b = document.createElement('b'); b.textContent = c.name;
+    const t = document.createElement('time'); t.textContent = fmt.format(new Date(c.created_at));
+    const p = document.createElement('p'); p.textContent = c.body;
+    li.append(b, t, p);
+    return li;
+  }
+
+  fetch(`/api/comments?post=${encodeURIComponent(post)}`)
+    .then((r) => (r.ok ? r.json() : []))
+    .then((rows) => list.replaceChildren(...rows.map(item)))
+    .catch(() => {});
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    msg.textContent = 'Sending…';
+    try {
+      const r = await fetch('/api/comments', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...data, post }),
+      });
+      if (!r.ok) throw new Error();
+      form.reset();
+      msg.textContent = 'Thank you. Your comment will appear once it is approved.';
+    } catch {
+      msg.textContent = 'Sorry, that did not go through. Please try again.';
+    }
+  });
+</script>

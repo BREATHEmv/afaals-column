@@ -1,0 +1,30 @@
+// Cloudflare Pages Function: /api/comments
+// Needs a D1 database bound as DB (see migrations/0001_comments.sql).
+// New comments are saved as 'pending' and only 'approved' ones are shown.
+
+const json = (data, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
+
+export async function onRequestGet({ request, env }) {
+  const post = new URL(request.url).searchParams.get('post');
+  if (!post) return json([]);
+  const { results } = await env.DB.prepare(
+    "SELECT name, body, created_at FROM comments WHERE post = ? AND status = 'approved' ORDER BY created_at",
+  ).bind(post).all();
+  return json(results);
+}
+
+export async function onRequestPost({ request, env }) {
+  let d;
+  try { d = await request.json(); } catch { return json({ error: 'bad request' }, 400); }
+  if (d.website) return json({ ok: true }); // honeypot: quietly drop bots
+  const name = String(d.name ?? '').trim().slice(0, 80);
+  const body = String(d.body ?? '').trim().slice(0, 5000);
+  const email = String(d.email ?? '').trim().slice(0, 200) || null;
+  const post = String(d.post ?? '').trim().slice(0, 200);
+  if (!name || !body || !post) return json({ error: 'missing fields' }, 400);
+  await env.DB.prepare(
+    "INSERT INTO comments (post, name, email, body, status, created_at) VALUES (?, ?, ?, ?, 'pending', ?)",
+  ).bind(post, name, email, body, new Date().toISOString()).run();
+  return json({ ok: true }, 201);
+}

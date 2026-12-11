@@ -1,0 +1,22 @@
+# Afaal's Column
+
+Source for ahmedafaal.net, built with [Astro](https://astro.build) and hosted on Cloudflare Pages.
+
+## Adding a post
+
+Each post is a folder in `src/content/posts/` named `YYYY-MM-DD-slug/`, holding `index.md` and its photos.
+Front matter fields: `title`, `slug`, `date`, `lang` (`en` or `dv`), `category`, `tags`, `cover`, `coverCaption`,
+and optionally `audio` (narration) and `video`. Dhivehi posts (`lang: dv`) render right to left in Faruma / MV Waheed.
+
+Post URLs keep the old WordPress pattern, `/YYYY/MM/DD/slug/`, so existing links keep working.
+
+## Local preview
+
+    npm install
+    npm run dev
+
+## Cloudflare Pages
+
+- Build command: `npm run build`, output directory: `dist`.
+- Comments: create a D1 database, run `migrations/0001_comments.sql` on it, and bind it to the Pages project as `DB`.
+  New comments are saved as `pending`; set `status = 'approved'` to show one.

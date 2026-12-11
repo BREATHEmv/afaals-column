@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../../../layouts/Base.astro';
+import Comments from '../../../../components/Comments.astro';
+import { dateParts, longDate, postUrl, readMinutes } from '../../../../lib';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +a.data.date - +b.data.date);
+  return posts.map((post, i) => {
+    const next = posts.slice(i + 1).find((p) => p.data.category === post.data.category);
+    return { params: { ...dateParts(post.data.date), slug: post.id }, props: { post, next } };
+  });
+}
+
+const { post, next } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const dv = d.lang === 'dv';
+const og = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpg' })).src : undefined;
+const description = (post.body ?? '').replace(/\s+/g, ' ').trim().slice(0, 160);
+---
+<Base title={`${d.title} · Afaal's Column`} description={description} image={og} lang={d.lang}>
+  <article class="post" lang={d.lang} dir={dv ? 'rtl' : 'ltr'}>
+    <span class="kicker">{d.category}</span>
+    <h1>{d.title}</h1>
+    <div class="meta">
+      <span>{d.author}</span>
+      <time datetime={d.date.toISOString()}>{longDate(d.date)}</time>
+      <span>{readMinutes(post.body)} min read</span>
+    </div>
+    {d.cover && (
+      <figure>
+        <Image src={d.cover} alt={d.coverCaption ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 800px) 100vw, 760px" />
+        {d.coverCaption && <figcaption>{d.coverCaption}</figcaption>}
+      </figure>
+    )}
+    {d.audio && <audio controls preload="none" src={d.audio} style="width:100%;margin:0 0 24px"></audio>}
+    <div class="body"><Content /></div>
+    {d.tags.length > 0 && <ul class="tags">{d.tags.map((t) => <li><span>{t}</span></li>)}</ul>}
+    {next && <a class="next" href={postUrl(next)}><small>Next in {d.category}</small><strong>{next.data.title}</strong></a>}
+  </article>
+  {d.comments && <Comments postId={post.id} />}
+</Base>

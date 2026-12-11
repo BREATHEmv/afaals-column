@@ -1,0 +1,29 @@
+---
+import '../styles/site.css';
+interface Props { title: string; description?: string; image?: string; lang?: string }
+const { title, description = 'Essays, vlogs and narrated posts by Ahmed Afaal, in English and Dhivehi.', image, lang = 'en' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+{image && <meta property="og:image" content={new URL(image, Astro.site)}>}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Thaana:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="wrap site-head">
+  <a class="brand" href="/"><b>Afaal's Column</b><span class="dvh" lang="dv" dir="rtl">އަފްޢާލްގެ ކޮލަމް</span></a>
+  <nav class="site-nav"><a href="/">Read</a><a href="/">Watch</a><a href="/">Listen</a><a href="/">The 1946 Archive</a><a href="/">About</a></nav>
+</header>
+<slot />
+<footer class="site-foot"><div class="wrap">© Ahmed Afaal · ahmedafaal.net</div></footer>
+</body>
+</html>
