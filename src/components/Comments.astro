@@ -4,8 +4,8 @@ interface Props { postId: string; lang?: string; old?: { name: string; date: Dat
 const { postId, lang = 'en', old = [] } = Astro.props;
 const dv = lang === 'dv';
 const t = dv
-  ? { h: 'ޚިޔާލު', note: 'ތިބާގެ ޚިޔާލު ހިއްސާކުރައްވާ. އީމެއިލް ފާޅުކުރެވިގެނެއް ނުދާނެ. ޚިޔާލުތައް ފެންނާނީ ބަލައި ފާސްކުރުމަށްފަހުއެވެ.', name: 'ނަން', email: 'އީމެއިލް (ލާޒިމެއް ނޫން)', body: 'ޚިޔާލު', send: 'ފޮނުވާ',
-      sending: 'ފޮނުވަނީ…', ok: 'ޝުކުރިއްޔާ. ފާސްކުރުމަށްފަހު ތިބާގެ ޚިޔާލު ފެންނާނެއެވެ.', err: 'މައާފުކުރައްވާ، ނުފޮނުވުނު. އަލުން މަސައްކަތްކޮށްލައްވާ.' }
+  ? { h: 'ޚިޔާލު', note: 'ޚިޔާލު ޙިއްޞާ ކުރައްވާ', name: 'ނަން', email: 'އީމެއިލް (ލާޒިމެއް ނޫން)', body: 'ޚިޔާލު', send: 'ފޮނުވާ',
+      sending: 'ފޮނުވަނީ…', ok: 'ޝުކުރިއްޔާ. ފާސްކުރުމަށްފަހު ޚިޔާލު ފެންނާނެއެވެ.', err: 'މައާފުކުރައްވާ، ނުފޮނުވުނު. އަލުން މަސައްކަތްކޮށްލައްވާ.' }
   : { h: 'Comments', note: 'Share your thoughts. Your email is never shown, and comments appear after a quick review.', name: 'Name', email: 'Email (optional)', body: 'Comment', send: 'Post comment',
       sending: 'Sending…', ok: 'Thank you. Your comment will appear once it is approved.', err: 'Sorry, that did not go through. Please try again.' };
 ---
