@@ -138,3 +138,5 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 @media(max-width:860px){.cover-hero{grid-template-columns:1fr;padding-top:24px}.contents{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.contents{grid-template-columns:1fr}.home .pair{grid-template-columns:1fr}.home .pair .rule{height:1px}}
 @media(max-width:600px){.site-nav{gap:0 2px;font-size:14px;margin-inline:-10px}.site-nav a{padding:6px 10px}}
+.body h2{font:700 26px/1.2 'Space Grotesk',sans-serif;margin:36px 0 14px}
+.post[lang=dv] .body h2{font-family:'MV Waheed','Noto Sans Thaana',sans-serif;font-weight:400;line-height:1.6}
