@@ -10,7 +10,7 @@
     "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
   },
   // Reader comments (table is created by the worker on first use; see migrations/0001_comments.sql)
   "d1_databases": [

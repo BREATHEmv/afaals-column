@@ -1,3 +1,5 @@
+import { admin } from './admin.js';
+
 // Cloudflare Worker: serves the built site from ./dist and handles /api/comments.
 // Comments need a D1 database bound as DB (see migrations/0001_comments.sql).
 // New comments are saved as 'pending'; only 'approved' ones are shown.
@@ -58,6 +60,8 @@ export default {
       if (request.method === 'POST') return addComment(request, env);
       return json({ error: 'method not allowed' }, 405);
     }
+    if (pathname === '/admin') return Response.redirect(new URL('/admin/', request.url), 301);
+    if (pathname === '/admin/') return admin(request, env, setup);
     return env.ASSETS.fetch(request);
   },
 };
