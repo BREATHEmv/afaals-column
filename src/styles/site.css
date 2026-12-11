@@ -44,8 +44,8 @@ a:focus-visible,button:focus-visible,input:focus,textarea:focus{outline:2px soli
 .kicker{font-size:14px;font-weight:600;color:var(--acc);text-decoration:none}
 .post h1{font:700 clamp(34px,6vw,52px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}
 .post[lang=dv] h1{font-size:clamp(32px,5vw,46px);line-height:1.6;letter-spacing:0}
-.meta{font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 14px}
-.post figure{margin:28px 0}
+.meta{font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:28px}
+.post figure{margin:0 0 28px}
 .post figure img{display:block;width:100%;height:auto;border-radius:20px;background:var(--tint)}
 figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .body p{margin:0 0 22px}
