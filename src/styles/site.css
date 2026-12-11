@@ -107,3 +107,33 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .project [lang=dv] h1{font-family:'MV Waheed','Noto Sans Thaana',sans-serif;font-weight:400;line-height:1.5}
 .project p{margin:0;color:var(--soft);font-size:17px}
 @media(max-width:760px){.project{grid-template-columns:1fr;justify-items:center;text-align:center}.project-mark{width:150px}.project-text{grid-template-columns:1fr;gap:4px}}
+
+/* magazine cover homepage */
+.mast .brand b{font:600 26px 'Newsreader',Georgia,serif;letter-spacing:-.01em}
+.site-head.mast{border-bottom:1px solid var(--rule)}
+.home .lab{font-size:13px;font-weight:600;color:var(--acc);margin:0}
+.home [lang=dv] .lab,.home [lang=dv] .meta,.home [lang=dv] .ex{font-family:'Faruma','Noto Sans Thaana',sans-serif}
+.home .meta{font-size:14px;color:var(--soft)}
+.home .t{font:500 26px/1.15 'Newsreader',Georgia,serif;text-wrap:balance;margin:0;color:var(--ink)}
+.home [lang=dv] .t{font-family:'MV Waheed','Noto Sans Thaana',sans-serif;font-weight:400;line-height:1.6}
+.home .ex{margin:0;color:var(--soft);font-size:16px}
+.home a{text-decoration:none;color:var(--ink)}
+.home a:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.cover-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;padding:44px 0;align-items:center}
+.cover-art{display:block;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#F6E3D3}
+.cover-art img{width:100%;height:100%;object-fit:cover;display:block}
+.cover-text{display:flex;flex-direction:column;gap:22px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:24px}
+.pair.solo{grid-template-columns:1fr}
+.pair.solo .t{font-size:clamp(30px,3.6vw,42px)}
+.pair .rule{background:var(--rule)}
+.pair-side{display:flex;flex-direction:column;gap:10px}
+.contents{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:32px 0 64px;border-top:1px solid var(--ink)}
+.contents .item{display:flex;flex-direction:column;gap:18px}
+.contents .item a{display:flex;flex-direction:column;gap:8px}
+.contents .t{font-size:21px}
+.contents [lang=dv] .t{font-size:19px}
+.contents .item a+a{padding-top:16px;border-top:1px solid var(--rule)}
+@media(max-width:860px){.cover-hero{grid-template-columns:1fr;padding-top:24px}.contents{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.contents{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.pair .rule{height:1px}}
+@media(max-width:600px){.site-nav{gap:0 2px;font-size:14px;margin-inline:-10px}.site-nav a{padding:6px 10px}}

@@ -1,10 +1,56 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Feed from '../components/Feed.astro';
-const posts = await getCollection('posts', (p) => !p.data.draft);
+import { groupPosts } from '../groups';
+import { postUrl, dateLabel, teaser } from '../lib';
+
+type Post = CollectionEntry<'posts'>;
+const groups = groupPosts(await getCollection('posts', (p) => !p.data.draft));
+const coverIdx = Math.max(0, groups.findIndex((g) => g.some((p) => p.data.featured)));
+const cover = groups[coverIdx];
+const rest = groups.filter((_, i) => i !== coverIdx);
+const pic = cover?.find((p) => p.data.cover)?.data.cover;
+const isDv = (p: Post) => p.data.lang === 'dv';
+const label = (p: Post) => p.data.categoryLabel ?? p.data.category;
 ---
 <Base title="Afaal's Column">
-  <p class="intro">Essays, vlogs and narrated posts by Ahmed Afaal, in English and Dhivehi.</p>
-  <Feed posts={posts} />
+  <main class="wrap home">
+    {cover && (
+      <section class="cover-hero">
+        <a class="cover-art" href={postUrl(cover[0])} tabindex="-1" aria-hidden="true">
+          {pic && <Image src={pic} alt="" widths={[600, 900, 1300]} sizes="(max-width: 860px) 100vw, 640px" />}
+        </a>
+        <div class="cover-text">
+          <p class="lab">Cover story</p>
+          <div class:list={['pair', { solo: cover.length === 1 }]}>
+            {cover.map((p, i) => (
+              <>
+                {i > 0 && <div class="rule" aria-hidden="true"></div>}
+                <a class="pair-side" href={postUrl(p)} lang={p.data.lang} dir={isDv(p) ? 'rtl' : 'ltr'}>
+                  <span class="lab">{label(p)}</span>
+                  <h2 class="t">{p.data.title}</h2>
+                  <p class="ex">{teaser(p.body, p.data.excerpt, cover.length === 1 ? 260 : 170)}</p>
+                  <span class="meta">{dateLabel(p.data.date, p.data.lang)}</span>
+                </a>
+              </>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+    <section class="contents" aria-label="More writing">
+      {rest.map((g) => (
+        <div class="item">
+          {g.map((p) => (
+            <a href={postUrl(p)} lang={p.data.lang} dir={isDv(p) ? 'rtl' : 'ltr'}>
+              <span class="lab">{label(p)}</span>
+              <span class="t">{p.data.title}</span>
+              <span class="meta">{dateLabel(p.data.date, p.data.lang)}</span>
+            </a>
+          ))}
+        </div>
+      ))}
+    </section>
+  </main>
 </Base>

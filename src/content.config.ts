@@ -28,6 +28,9 @@ const posts = defineCollection({
       audio: z.string().optional(),
       video: z.string().optional(),
       draft: z.boolean().default(false),
+      // Put this article on the homepage cover instead of the newest one.
+      featured: z.boolean().default(false),
+      excerpt: z.string().optional(),
     }),
 });
 
