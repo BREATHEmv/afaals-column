@@ -1,6 +1,6 @@
 @font-face{font-family:'Faruma';src:url(/fonts/Faruma.ttf) format('truetype');font-display:swap}
 @font-face{font-family:'MV Waheed';src:url(/fonts/MV_Waheed.otf) format('opentype');font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#FBF5EE,#1E140F);--ink:light-dark(#2B1A12,#F3E7DA);--soft:light-dark(#6B5446,#C9B4A4);--rule:light-dark(#EADFD2,#3A2A20);--card:light-dark(#FFFFFF,#2A1D16);--acc:light-dark(#B04A1A,#F2A65A);--tint:light-dark(#FAEEE4,#2E2018);--chest:#6B3A1F;--apricot:#F2A65A}
+:root{color-scheme:light;--bg:#FBF5EE;--ink:#2B1A12;--soft:#6B5446;--rule:#EADFD2;--card:#FFFFFF;--acc:#B04A1A;--tint:#FAEEE4;--chest:#6B3A1F;--apricot:#F2A65A}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--acc)}
