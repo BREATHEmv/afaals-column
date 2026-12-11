@@ -7,15 +7,21 @@ const totalPages = issues.reduce((a, i) => a + i.pages, 0);
 <Base title="Sarukaaruge Khabaru, 1943–1946 · Afaal's Column" description="Every surviving issue of Sarukaaruge Khabaru, the Maldives government newspaper of the Second World War years, scanned and readable page by page." image={pageSrc(issues[0], 1, true)}>
   <header class="ark-head">
     <div class="ark-title">
-      <p class="ark-kick">The archive · 1943–1946</p>
-      <h1>Sarukaaruge Khabaru</h1>
+      <div lang="en" dir="ltr">
+        <p class="ark-kick">The archive · 1943–1946</p>
+        <h1>Sarukaaruge Khabaru</h1>
+      </div>
       <p class="ark-dv dvh" lang="dv" dir="rtl">ސަރުކާރުގެ ޚަބަރު</p>
     </div>
-    <div class="ark-intro">
+    <div class="ark-intro" lang="en" dir="ltr">
       <p>Sarukaaruge Khabaru was the official newspaper of the Government of the Maldives. It began in June 1943 to bring Maldivians news of the Second World War, and went on to carry other news and announcements from home and abroad.</p>
       <p>These digital copies come from the full collection of surviving issues published by the late Mr Ali Hussain of Novelty, which was on sale for some time. Open any issue to read it like a newspaper in your hands, page by page, or download the original scan.</p>
-      <ul class="ark-stats"><li><b>{issues.length}</b> issues</li><li><b>{totalPages}</b> pages</li><li><b>{years.length}</b> years</li></ul>
     </div>
+    <div class="ark-intro" lang="dv" dir="rtl">
+      <p>ސަރުކާރުގެ ޚަބަރަކީ ދިވެހި ސަރުކާރުގެ ރަސްމީ ނޫހެވެ. މި ނޫސް ނެރެން ފެށުނީ، ދެވަނަ ބޮޑުހަނގުރާމައިގެ ޚަބަރުތައް ދިވެހިންނާ ހަމައަށް ގެނެސްދިނުމަށްޓަކައި 1943 ވަނަ އަހަރުގެ ޖޫން މަހުގައެވެ. އަދި އޭގެ ފަހުން ރާއްޖެއާއި ރާއްޖެއިން ބޭރުގެ އެހެނިހެން ޚަބަރުތަކާއި އިޢުލާންތައްވެސް މި ނޫހުގައި ޝާއިޢުކުރަމުން ދިޔައެވެ.</p>
+      <p>މި ޑިޖިޓަލް ކޮޕީތަކަކީ ނޮވެލްޓީ މަރްޙޫމް ޢަލީ ޙުސައިން ޝާއިޢުކުރައްވައި، ދުވަސްތަކެއް ވަންދެން ވިއްކެވި "ސަރުކާރުގެ ޚަބަރު" ގެ ފުރިހަމަ އަދަދުތަކުގެ މަޖުމޫޢާއިން ނަގާފައިވާ ކޮޕީތަކެކެވެ. ކޮންމެ އަދަދެއްވެސް، އަތްމަތީ ނޫހެއް ކިޔާހެން ޞަފްޙާއަކަށްފަހު ޞަފްޙާއެއް އެއްލަމުން ކިޔާލެވޭނެއެވެ. ނުވަތަ އަސްލު ސްކޭން ޑައުންލޯޑް ވެސް ކުރެއްވޭނެއެވެ.</p>
+    </div>
+    <ul class="ark-stats"><li><b>{issues.length}</b> issues</li><li><b>{totalPages}</b> pages</li><li><b>{years.length}</b> years</li></ul>
   </header>
   <main class="ark">
     {years.map((y) => {

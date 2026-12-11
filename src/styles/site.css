@@ -146,12 +146,14 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .post[lang=dv] .body h2{font-family:'MV Waheed','Noto Sans Thaana',sans-serif;font-weight:400;line-height:1.6}
 
 /* Sarukaaruge Khabaru archive */
-.ark-head{max-width:1280px;margin:0 auto;padding:40px max(5vw,16px) 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:end;border-bottom:1px solid var(--ink)}
+.ark-head{max-width:1280px;margin:0 auto;padding:40px max(5vw,16px) 32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px;align-items:start;border-bottom:1px solid var(--ink)}
+.ark-title{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 32px;margin-bottom:8px}
 .ark-kick{font-size:13px;font-weight:600;color:var(--acc);margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em}
 .ark-head h1{font:500 clamp(42px,6vw,76px)/1 'Newsreader',Georgia,serif;letter-spacing:-.02em;margin:0}
-.ark-dv{font-size:clamp(28px,3.4vw,40px);color:var(--chest);margin:10px 0 0;line-height:1.6}
+.ark-dv{font-size:clamp(36px,4.6vw,60px);color:var(--chest);margin:0;line-height:1.5}
+.ark-intro[lang=dv] p{font-family:'Faruma','Noto Sans Thaana',sans-serif;font-size:18px;line-height:2}
 .ark-intro p{margin:0 0 14px;color:var(--soft)}
-.ark-stats{display:flex;gap:28px;list-style:none;margin:20px 0 0;padding:0;font-size:15px;color:var(--soft)}
+.ark-stats{grid-column:1/-1;display:flex;gap:28px;list-style:none;margin:4px 0 0;padding:0;font-size:15px;color:var(--soft)}
 .ark-stats b{display:block;font:500 34px/1 'Newsreader',Georgia,serif;color:var(--ink)}
 .ark{max-width:1280px;margin:0 auto;padding:8px max(5vw,16px) 72px}
 .ark-year h2{display:flex;align-items:baseline;gap:14px;margin:44px 0 22px;font:500 40px/1 'Newsreader',Georgia,serif}
@@ -164,7 +166,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .shelf a:hover .paper,.shelf a:focus-visible .paper{transform:translateY(-6px) rotate(0);box-shadow:0 2px 4px rgba(43,26,18,.12),0 18px 30px -10px rgba(43,26,18,.4)}
 .shelf strong{font:600 19px 'Newsreader',Georgia,serif}
 .shelf .d{font-size:14px}.shelf .h{font-size:13px;color:var(--soft)}
-@media(max-width:860px){.ark-head{grid-template-columns:1fr;gap:20px}}
+@media(max-width:860px){.ark-head{grid-template-columns:1fr;gap:12px}.ark-title{flex-direction:column;align-items:stretch}}
 @media(max-width:520px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}}
 
 /* issue reader */
