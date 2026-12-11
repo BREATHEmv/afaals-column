@@ -53,6 +53,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .body ol{padding-inline-start:1.4em;margin:0 0 24px}.body ol>li{margin:0 0 10px}.body ul{margin:4px 0 0;padding-inline-start:1.2em;color:var(--soft)}.body li::marker{color:var(--acc)}
 .body hr{border:0;border-top:1px solid var(--rule);margin:32px 0}
 .clist.old{margin-bottom:0}
+.body .caption{font-size:14px;color:var(--soft);margin:-14px 0 28px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:0;list-style:none}
 .tags span{display:inline-block;padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--rule);font-size:14px}
 .next{margin-top:28px;background:var(--tint);border-radius:20px;padding:22px 24px;text-decoration:none;color:var(--ink);display:block}
