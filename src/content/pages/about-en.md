@@ -6,6 +6,6 @@ In 2007 I moved to ADK Hospitals, where I have been Managing Director ever since
 
 Volunteering is close to my heart. I was among the volunteers who helped form the Maldivian Red Crescent, and I later chaired its national volunteer council. I've also served my children's school, Thaajuddeen, as board chair, and today I'm the elected President of Majeediyya Muskulhi Dharivarunge Jamiyya, the longest-serving NGO in the Maldives.
 
-And when I'm not working or volunteering, I'm usually running. I've done many races so far, three of them marathons. I also organize running event with WeRun Maldives a passion and a hobby. Oh! and missing and writing are also hobbies.
+And when I'm not working or volunteering, I'm usually running. I've done many races so far, three of them marathons. I also organize running event with WeRun Maldives a passion and a hobby. Oh! and fishing and writing are also hobbies.
 
 On this blog I'll share all of it: health, causes I care about, community work, running, and life in between. Thanks for stopping by.
