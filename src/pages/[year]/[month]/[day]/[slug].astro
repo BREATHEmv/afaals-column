@@ -23,7 +23,9 @@ const description = (post.body ?? '').replace(/\s+/g, ' ').trim().slice(0, 160);
 ---
 <Base title={`${d.title} · Afaal's Column`} description={description} image={og} lang={d.lang}>
   <article class="post" lang={d.lang} dir={dv ? 'rtl' : 'ltr'}>
-    <span class="kicker">{d.categoryLabel ?? d.category}</span>
+    {d.category === 'Ujaala Ukulhas'
+      ? <a class="kicker" href="/ujaala-ukulhas/">{d.categoryLabel ?? d.category}</a>
+      : <span class="kicker">{d.categoryLabel ?? d.category}</span>}
     <h1>{d.title}</h1>
     <div class="meta">
       <span>{d.author}</span>

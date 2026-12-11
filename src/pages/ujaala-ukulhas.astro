@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Feed from '../components/Feed.astro';
+import mark from '../content/pages/ujaala-ukulhas-mark.png';
+const posts = await getCollection('posts', (p) => !p.data.draft && p.data.category === 'Ujaala Ukulhas');
+---
+<Base title="Ujaala Ukulhas · Afaal's Column" description="Ujaala Ukulhas: the journey to make Ukulhas the first healthy island in the Maldives.">
+  <header class="project">
+    <Image class="project-mark" src={mark} alt="Ujaala Ukulhas logo" widths={[200, 400]} sizes="200px" />
+    <div class="project-text">
+      <div lang="en" dir="ltr">
+        <h1>Ujaala Ukulhas</h1>
+        <p>The journey to make Ukulhas the first healthy island in the Maldives. Every article on the project, from the first idea onwards.</p>
+      </div>
+      <div lang="dv" dir="rtl">
+        <h1>އުޖާލާ އުކުޅަސް</h1>
+      </div>
+    </div>
+  </header>
+  <Feed posts={posts} />
+</Base>

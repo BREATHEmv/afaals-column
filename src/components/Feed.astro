@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { postUrl, dateLabel } from '../lib';
+
+type Post = CollectionEntry<'posts'>;
+interface Props { posts: Post[] }
+const all = [...Astro.props.posts].sort((a, b) => +b.data.date - +a.data.date);
+const byId = new Map(all.map((p) => [p.id, p]));
+
+// One block per article: a translation joins its original instead of getting its own card.
+const blocks: Post[][] = [];
+const used = new Set<string>();
+for (const p of all) {
+  if (used.has(p.id)) continue;
+  const partner = p.data.translationOf
+    ? byId.get(p.data.translationOf)
+    : all.find((q) => q.data.translationOf === p.id);
+  const group = partner ? [p, partner] : [p];
+  group.sort((a) => (a.data.lang === 'en' ? -1 : 1)); // English first, Dhivehi second
+  group.forEach((g) => used.add(g.id));
+  blocks.push(group);
+}
+const tones = ['tone-sand', 'tone-chestnut', 'tone-apricot', 'tone-white'];
+---
+<main class="feed">
+    {blocks.map((group, i) => {
+      const cover = group.find((g) => g.data.cover)?.data.cover;
+      const pair = group.length > 1;
+      return (
+        <article class:list={['block', tones[i % tones.length], { pair }]}>
+          {cover && (
+            <a class="block-pic" href={postUrl(group[0])} tabindex="-1" aria-hidden="true">
+              <Image src={cover} alt="" widths={[480, 800, 1200]} sizes={pair ? '(max-width: 760px) 100vw, 800px' : '(max-width: 760px) 100vw, 400px'} />
+            </a>
+          )}
+          <div class="block-langs">
+            {group.map((p) => (
+              <a class="block-lang" href={postUrl(p)} lang={p.data.lang} dir={p.data.lang === 'dv' ? 'rtl' : 'ltr'}>
+                <small>{p.data.categoryLabel ?? p.data.category} · {dateLabel(p.data.date, p.data.lang)}</small>
+                <h2>{p.data.title}</h2>
+                <span class="go">{p.data.lang === 'dv' ? 'ކިޔާލާ' : 'Read'}</span>
+              </a>
+            ))}
+          </div>
+        </article>
+      );
+    })}
+  </main>
