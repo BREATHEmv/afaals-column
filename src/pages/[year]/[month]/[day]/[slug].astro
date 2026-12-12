@@ -4,17 +4,28 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../../../../layouts/Base.astro';
 import Comments from '../../../../components/Comments.astro';
 import { dateParts, dateLabel, postUrl, readLabel } from '../../../../lib';
+import { groupPosts } from '../../../../groups';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +a.data.date - +b.data.date);
+  const groups = groupPosts(posts);
   return posts.map((post, i) => {
     const next = posts.slice(i + 1).find((p) => p.data.category === post.data.category && p.data.lang === post.data.lang);
     const other = posts.find((p) => p.id === post.data.translationOf || p.data.translationOf === post.id);
-    return { params: { ...dateParts(post.data.date), slug: post.id }, props: { post, next, other } };
+    // Up to three other articles from the same category, in this post's language, newest first.
+    const related = posts
+      .filter((p) => p.data.category === post.data.category && p.data.lang === post.data.lang && p.id !== post.id)
+      .sort((a, b) => +b.data.date - +a.data.date)
+      .slice(0, 3)
+      .map((p) => {
+        const g = groups.find((x) => x.some((y) => y.id === p.id)) ?? [p];
+        return { post: p, cover: p.data.cover ?? g.find((y) => y.data.cover)?.data.cover };
+      });
+    return { params: { ...dateParts(post.data.date), slug: post.id }, props: { post, next, other, related } };
   });
 }
 
-const { post, next, other } = Astro.props;
+const { post, next, other, related } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
 const dv = d.lang === 'dv';
@@ -33,29 +44,58 @@ const plain = (post.body ?? '')
 const description = d.excerpt ?? (plain.length > 180 ? plain.slice(0, plain.lastIndexOf(' ', 177)) + '…' : plain);
 ---
 <Base title={`${d.title} · Afaal's Column`} description={description} image={og} imageWidth={ogImg?.attributes.width as number | undefined} imageHeight={ogImg?.attributes.height as number | undefined} imageAlt={d.coverCaption ?? d.title} lang={d.lang} type="article" published={d.date}>
-  <article class="post" lang={d.lang} dir={dv ? 'rtl' : 'ltr'}>
-    {d.category === 'Ujaala Ukulhas'
-      ? <a class="kicker" href="/ujaala-ukulhas/">{d.categoryLabel ?? d.category}</a>
-      : <span class="kicker">{d.categoryLabel ?? d.category}</span>}
-    <h1>{d.title}</h1>
-    <div class="meta">
-      <span>{d.author}</span>
-      <time datetime={d.date.toISOString()}>{dateLabel(d.date, d.lang)}</time>
-      <span>{readLabel(post.body, d.lang)}</span>
-      {other && (other.data.lang === 'dv'
-        ? <a href={postUrl(other)} lang="dv" dir="rtl">ދިވެހިން ކިޔާލާ</a>
-        : <a href={postUrl(other)} lang="en" dir="ltr">Read in English</a>)}
-    </div>
+  <article class="post wide" lang={d.lang} dir={dv ? 'rtl' : 'ltr'}>
+    <header class="post-head">
+      <div>
+        {d.category === 'Ujaala Ukulhas'
+          ? <a class="kicker" href="/ujaala-ukulhas/">{d.categoryLabel ?? d.category}</a>
+          : <span class="kicker">{d.categoryLabel ?? d.category}</span>}
+        <h1>{d.title}</h1>
+      </div>
+      <div class="meta">
+        <span>{d.author}</span>
+        <time datetime={d.date.toISOString()}>{dateLabel(d.date, d.lang)}</time>
+        <span>{readLabel(post.body, d.lang)}</span>
+      </div>
+    </header>
     {d.cover && d.coverOnPage && (
-      <figure>
-        <Image src={d.cover} alt={d.coverCaption ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 800px) 100vw, 760px" />
+      <figure class="post-cover">
+        <Image src={d.cover} alt={d.coverCaption ?? ''} widths={[600, 1000, 1600, 2200]} sizes="(max-width: 1320px) 100vw, 1240px" />
         {d.coverCaption && <figcaption>{d.coverCaption}</figcaption>}
       </figure>
     )}
-    {d.audio && <audio controls preload="none" src={d.audio} style="width:100%;margin:0 0 24px"></audio>}
-    <div class="body"><Content /></div>
-    {d.tags.length > 0 && <ul class="tags">{d.tags.map((t) => <li><span>{t}</span></li>)}</ul>}
-    {next && <a class="next" href={postUrl(next)}><small>{dv ? `${d.categoryLabel ?? d.category}: ދެން ކިޔާލާ` : `Next in ${d.category}`}</small><strong>{next.data.title}</strong></a>}
+    <div class="post-cols">
+      <div class="post-main">
+        {d.audio && <audio controls preload="none" src={d.audio} style="width:100%;margin:0 0 24px"></audio>}
+        <div class="body"><Content /></div>
+        {d.tags.length > 0 && <ul class="tags">{d.tags.map((t) => <li><span>{t}</span></li>)}</ul>}
+        {next && <a class="next" href={postUrl(next)}><small>{dv ? `${d.categoryLabel ?? d.category}: ދެން ކިޔާލާ` : `Next in ${d.category}`}</small><strong>{next.data.title}</strong></a>}
+      </div>
+      <aside class="post-side" aria-label={dv ? 'މި ލިޔުމާ ބެހޭ' : 'About this article'}>
+        {other && (
+          <a class="box other" href={postUrl(other)} lang={other.data.lang} dir={other.data.lang === 'dv' ? 'rtl' : 'ltr'}>
+            <span class="lab">{other.data.lang === 'dv' ? 'ދިވެހިން ކިޔާލާ' : 'Read in English'}</span>
+            <span class="t">{other.data.title}</span>
+          </a>
+        )}
+        {related.length > 0 && (
+          <div class="box">
+            <h2>{dv ? `${d.categoryLabel ?? d.category}: އިތުރަށް` : `More from ${d.category}`}</h2>
+            {related.map((r) => (
+              <a class="mini" href={postUrl(r.post)}>
+                <span class="pic">{r.cover && <Image src={r.cover} alt="" widths={[144]} sizes="72px" />}</span>
+                <span class="t">{r.post.data.title}</span>
+              </a>
+            ))}
+          </div>
+        )}
+        <div class="box">
+          <h2>{dv ? 'ލިޔުއްވީ' : 'Written by'}</h2>
+          <span class="author">{dv ? 'އަޙްމަދު އަފްޢާލް' : d.author}</span>
+          <a class="lab" href="/about/">{dv ? 'ލިޔުންތެރިޔާގެ ތަޢާރަފު' : 'About the author'}</a>
+        </div>
+      </aside>
+    </div>
   </article>
   {d.comments && <Comments postId={post.id} lang={d.lang} old={d.oldComments} />}
 </Base>
