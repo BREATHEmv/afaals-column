@@ -1,94 +1,11 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { groupPosts } from '../groups';
-import { postUrl, dateLabel, teaser } from '../lib';
-
-type Post = CollectionEntry<'posts'>;
-const groups = groupPosts(await getCollection('posts', (p) => !p.data.draft));
-// The lead is the featured article, else the newest. The next two get photos too; the rest are a text index.
-const leadIdx = Math.max(0, groups.findIndex((g) => g.some((p) => p.data.featured)));
-const lead = groups[leadIdx];
-const others = groups.filter((_, i) => i !== leadIdx);
-const second = others.slice(0, 2);
-const earlier = others.slice(2);
-const coverOf = (g: Post[]) => g.find((p) => p.data.cover)?.data.cover;
-const posOf = (g: Post[]) => { const pos = g.find((p) => p.data.cover)?.data.coverPosition; return pos ? `object-position:${pos}` : undefined; };
-const isDv = (p: Post) => p.data.lang === 'dv';
-const label = (p: Post) => p.data.categoryLabel ?? p.data.category;
-const leadPic = lead && coverOf(lead);
+import Magazine from '../components/Magazine.astro';
+const posts = await getCollection('posts', (p) => !p.data.draft);
 ---
 <Base title="Afaal's Column">
   <main class="home">
-    {lead && (
-      <div class="wrap">
-        <section class="latest" aria-label="Latest">
-          <article class="lead">
-            {leadPic && (
-              <a class="pic" href={postUrl(lead[0])} tabindex="-1" aria-hidden="true">
-                <Image src={leadPic} style={posOf(lead)} alt="" widths={[600, 900, 1300]} sizes="(max-width: 980px) 100vw, 860px" />
-              </a>
-            )}
-            <div class:list={['pair', { solo: lead.length === 1 }]}>
-              {lead.map((p, i) => (
-                <>
-                  {i > 0 && <div class="rule" aria-hidden="true"></div>}
-                  <a class="pair-side" href={postUrl(p)} lang={p.data.lang} dir={isDv(p) ? 'rtl' : 'ltr'}>
-                    <span class="lab">{label(p)}</span>
-                    <h2 class="t">{p.data.title}</h2>
-                    <p class="ex">{teaser(p.body, p.data.excerpt, lead.length === 1 ? 260 : 170)}</p>
-                    <span class="meta">{dateLabel(p.data.date, p.data.lang)}</span>
-                  </a>
-                </>
-              ))}
-            </div>
-          </article>
-          {second.length > 0 && (
-            <div class="second">
-              {second.map((g) => {
-                const pic = coverOf(g);
-                return (
-                  <article>
-                    {pic && (
-                      <a class="pic" href={postUrl(g[0])} tabindex="-1" aria-hidden="true">
-                        <Image src={pic} style={posOf(g)} alt="" widths={[400, 700]} sizes="(max-width: 980px) 100vw, 400px" />
-                      </a>
-                    )}
-                    <div class="stack">
-                      {g.map((p) => (
-                        <a href={postUrl(p)} lang={p.data.lang} dir={isDv(p) ? 'rtl' : 'ltr'}>
-                          <span class="lab">{label(p)}</span>
-                          <h2 class="t">{p.data.title}</h2>
-                          <span class="meta">{dateLabel(p.data.date, p.data.lang)}</span>
-                        </a>
-                      ))}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          )}
-        </section>
-      </div>
-    )}
-    {earlier.length > 0 && (
-      <section class="wrap earlier" aria-labelledby="earlier-h">
-        <div class="sec-h"><h2 id="earlier-h">Earlier</h2><span class="meta">{earlier.length} {earlier.length === 1 ? 'article' : 'articles'}</span></div>
-        <div class="contents">
-          {earlier.map((g) => (
-            <div class="item">
-              {g.map((p) => (
-                <a href={postUrl(p)} lang={p.data.lang} dir={isDv(p) ? 'rtl' : 'ltr'}>
-                  <span class="lab">{label(p)}</span>
-                  <span class="t">{p.data.title}</span>
-                  <span class="meta">{dateLabel(p.data.date, p.data.lang)}</span>
-                </a>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
-    )}
+    <Magazine posts={posts} />
   </main>
 </Base>

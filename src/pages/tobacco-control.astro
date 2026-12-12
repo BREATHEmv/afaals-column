@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Feed from '../components/Feed.astro';
+import Magazine from '../components/Magazine.astro';
 const posts = await getCollection('posts', (p) => !p.data.draft && p.data.category === 'Tobacco Control');
 ---
 <Base title="Tobacco Control · Afaal's Column" description="Tobacco Control: years of advocacy for a tobacco-free Maldives, from the old blogs to today.">
@@ -17,5 +17,7 @@ const posts = await getCollection('posts', (p) => !p.data.draft && p.data.catego
       </div>
     </div>
   </header>
-  <Feed posts={posts} />
+  <main class="home section-feed">
+    <Magazine posts={posts} />
+  </main>
 </Base>

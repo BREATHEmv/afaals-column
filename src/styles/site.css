@@ -302,3 +302,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 @media(max-width:600px){.post.wide .post-cover img{aspect-ratio:3/2}}
 .post-side [lang=en] .t,.post-side [lang=en].box .t{font:500 20px/1.2 'Newsreader',Georgia,serif}
 .post-side [lang=en] .lab,.post-side [lang=en].box .lab{font:600 13px Inter,sans-serif}
+/* a section with a single article: the lead takes the full width */
+.home .latest.single{grid-template-columns:minmax(0,1fr)}
+.home .latest.single .lead{max-width:900px}
+.section-feed .latest{padding-top:8px}
