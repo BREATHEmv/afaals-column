@@ -13,7 +13,7 @@ comments: true
 excerpt: "The Tobacco Control Law bans tobacco advertising, yet a Marlboro-style van, American Legend pumps and the Discover logo found their way into our daily lives."
 ---
 
-<p class="archive-note">From the archive: this article was first published on 5 October 2011 on my earlier blog, which is no longer online. It appears here as it was written then. Vehicle number plates have been blurred and people cropped out of the photos.</p>
+<p class="archive-note">From the archive: this article was first published on 5 October 2011 on my earlier blog, which is no longer online. It appears here as it was written then.</p>
 
 The Maldivian Tobacco Control Law 15/2010 (Ratified on 18 August 2010) Article 16 states that:
 
