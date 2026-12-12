@@ -306,3 +306,28 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .home .latest.single{grid-template-columns:minmax(0,1fr)}
 .home .latest.single .lead{max-width:900px}
 .section-feed .latest{padding-top:8px}
+
+/* about: Afaal in the middle, English on the left, Dhivehi on the right */
+.about-center{max-width:1320px;display:grid;grid-template-columns:minmax(0,1fr) 280px minmax(0,1fr);gap:48px;align-items:start;padding-top:40px}
+.about-center .about-en{grid-column:1;grid-row:1}
+.about-center .about-me{grid-column:2;grid-row:1;margin:0;position:sticky;top:24px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.about-center .about-dv{grid-column:3;grid-row:1}
+.about-center .about-photo{width:280px;margin:0;border-width:8px}
+.about-center figcaption{display:flex;flex-direction:column;gap:2px}
+.about-center figcaption [lang=en]{font:500 24px/1.2 'Newsreader',Georgia,serif}
+.about-center figcaption [lang=dv]{font:20px/1.6 'MV Waheed','Noto Sans Thaana',sans-serif;color:var(--acc)}
+.about-center h1{font:500 clamp(30px,3vw,40px)/1.1 'Newsreader',Georgia,serif;margin:0 0 18px}
+.about-center [lang=dv] h1{font-family:'MV Waheed','Noto Sans Thaana',sans-serif;font-weight:400;line-height:1.6}
+.about-center .about-en .body{font-size:17px;line-height:1.75}
+.about-center .about-dv{text-align:right}
+@media(max-width:1000px){
+  .about-center{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 40px}
+  .about-center .about-me{grid-column:1/-1;grid-row:1;position:static}
+  .about-center .about-en{grid-column:1;grid-row:2}.about-center .about-dv{grid-column:2;grid-row:2}
+  .about-center .about-photo{width:220px}
+}
+@media(max-width:700px){
+  .about-center{grid-template-columns:1fr}
+  .about-center .about-en,.about-center .about-dv{grid-column:1;grid-row:auto}
+}
+.about-center [lang=dv] .body{font-size:17.5px;line-height:1.9}

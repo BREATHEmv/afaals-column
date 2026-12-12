@@ -9,21 +9,25 @@ import { Image, getImage } from 'astro:assets';
 const og = photo ? await getImage({ src: photo, width: 1200, format: 'jpg' }) : undefined;
 ---
 <Base title="About · Afaal's Column" description="About Ahmed Afaal: health, tobacco control, volunteering and running." image={og?.src} imageWidth={og?.attributes.width as number | undefined} imageHeight={og?.attributes.height as number | undefined} imageAlt="Ahmed Afaal">
-  <main class="about">
-    <div class="about-photo">
-      {photo
-        ? <Image src={photo} alt="Ahmed Afaal" widths={[240, 480]} sizes="240px" />
-        : <span aria-hidden="true">AA</span>}
-    </div>
-    <div class="about-cols">
-      <section lang="en" dir="ltr">
-        <h1>About me</h1>
-        <div class="body"><En /></div>
-      </section>
-      <section lang="dv" dir="rtl">
-        <h1>އަޅުގަނޑު</h1>
-        <div class="body">{Dv ? <Dv /> : <p class="soon">ދިވެހި ލިޔުން މިތަނަށް ލެވޭނެ.</p>}</div>
-      </section>
-    </div>
+  <main class="about about-center">
+    <section class="about-en" lang="en" dir="ltr">
+      <h1>About me</h1>
+      <div class="body"><En /></div>
+    </section>
+    <figure class="about-me">
+      <div class="about-photo">
+        {photo
+          ? <Image src={photo} alt="Ahmed Afaal" widths={[300, 600]} sizes="300px" />
+          : <span aria-hidden="true">AA</span>}
+      </div>
+      <figcaption>
+        <span lang="en">Ahmed Afaal</span>
+        <span lang="dv" dir="rtl">އަޙްމަދު އަފްޢާލް</span>
+      </figcaption>
+    </figure>
+    <section class="about-dv" lang="dv" dir="rtl">
+      <h1>އަޅުގަނޑު</h1>
+      <div class="body">{Dv ? <Dv /> : <p class="soon">ދިވެހި ލިޔުން މިތަނަށް ލެވޭނެ.</p>}</div>
+    </section>
   </main>
 </Base>
