@@ -5,9 +5,10 @@ const dv = await import.meta.glob('../content/pages/about-dv.md', { eager: true 
 const Dv = (Object.values(dv)[0] as any)?.Content;
 const photos = import.meta.glob<{ default: ImageMetadata }>('../content/pages/about-photo.{jpg,jpeg,png,webp}', { eager: true });
 const photo = Object.values(photos)[0]?.default;
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+const og = photo ? await getImage({ src: photo, width: 1200, format: 'jpg' }) : undefined;
 ---
-<Base title="About · Afaal's Column" description="About Ahmed Afaal: health, tobacco control, volunteering and running.">
+<Base title="About · Afaal's Column" description="About Ahmed Afaal: health, tobacco control, volunteering and running." image={og?.src} imageWidth={og?.attributes.width as number | undefined} imageHeight={og?.attributes.height as number | undefined} imageAlt="Ahmed Afaal">
   <main class="about">
     <div class="about-photo">
       {photo

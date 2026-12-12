@@ -4,7 +4,7 @@ import { issues, issueDate, issueUrl, pageSrc, PAGE_W, PAGE_H } from '../../data
 const years = [...new Set(issues.map((i) => i.date.slice(0, 4)))];
 const totalPages = issues.reduce((a, i) => a + i.pages, 0);
 ---
-<Base title="Sarukaaruge Khabaru, 1943–1946 · Afaal's Column" description="Every surviving issue of Sarukaaruge Khabaru, the Maldives government newspaper of the Second World War years, scanned and readable page by page." image={pageSrc(issues[0], 1, true)}>
+<Base title="Sarukaaruge Khabaru, 1943–1946 · Afaal's Column" description="Every surviving issue of Sarukaaruge Khabaru, the Maldives government newspaper of the Second World War years, scanned and readable page by page." image={`/khabaru/${issues[0].no}/share.jpg`} imageWidth={1200} imageHeight={630} imageAlt="Front page of Sarukaaruge Khabaru No. 1">
   <header class="ark-head">
     <div class="ark-title">
       <div lang="en" dir="ltr">
