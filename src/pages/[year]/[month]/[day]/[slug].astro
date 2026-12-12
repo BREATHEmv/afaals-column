@@ -30,7 +30,7 @@ const { Content } = await render(post);
 const d = post.data;
 const dv = d.lang === 'dv';
 // Categories that have their own section page.
-const sectionUrl = ({ 'Ujaala Ukulhas': '/ujaala-ukulhas/', 'Tobacco Control': '/tobacco-control/' } as Record<string, string>)[d.category];
+const sectionUrl = ({ 'Ujaala Ukulhas': '/ujaala-ukulhas/', 'Tobacco Control': '/tobacco-control/', Healthcare: '/healthcare/' } as Record<string, string>)[d.category];
 const ogImg = d.cover ? await getImage({ src: d.cover, width: 1200, format: 'jpg' }) : undefined;
 const og = ogImg?.src;
 // Plain-text summary for search and link previews: the excerpt if there is one,
