@@ -18,6 +18,10 @@ const posts = defineCollection({
       tags: z.array(z.string()).default([]),
       cover: image().optional(),
       coverCaption: z.string().optional(),
+      // CSS object-position for cropped covers, e.g. 'left center' to keep text on the left.
+      coverPosition: z.string().optional(),
+      // false shows the whole cover on the article page (for pictures with text in them).
+      coverCrop: z.boolean().default(true),
       coverOnPage: z.boolean().default(true),
       oldUrl: z.string().url().optional(),
       comments: z.boolean().default(true),

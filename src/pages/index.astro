@@ -14,6 +14,7 @@ const others = groups.filter((_, i) => i !== leadIdx);
 const second = others.slice(0, 2);
 const earlier = others.slice(2);
 const coverOf = (g: Post[]) => g.find((p) => p.data.cover)?.data.cover;
+const posOf = (g: Post[]) => { const pos = g.find((p) => p.data.cover)?.data.coverPosition; return pos ? `object-position:${pos}` : undefined; };
 const isDv = (p: Post) => p.data.lang === 'dv';
 const label = (p: Post) => p.data.categoryLabel ?? p.data.category;
 const leadPic = lead && coverOf(lead);
@@ -26,7 +27,7 @@ const leadPic = lead && coverOf(lead);
           <article class="lead">
             {leadPic && (
               <a class="pic" href={postUrl(lead[0])} tabindex="-1" aria-hidden="true">
-                <Image src={leadPic} alt="" widths={[600, 900, 1300]} sizes="(max-width: 980px) 100vw, 860px" />
+                <Image src={leadPic} style={posOf(lead)} alt="" widths={[600, 900, 1300]} sizes="(max-width: 980px) 100vw, 860px" />
               </a>
             )}
             <div class:list={['pair', { solo: lead.length === 1 }]}>
@@ -51,7 +52,7 @@ const leadPic = lead && coverOf(lead);
                   <article>
                     {pic && (
                       <a class="pic" href={postUrl(g[0])} tabindex="-1" aria-hidden="true">
-                        <Image src={pic} alt="" widths={[400, 700]} sizes="(max-width: 980px) 100vw, 400px" />
+                        <Image src={pic} style={posOf(g)} alt="" widths={[400, 700]} sizes="(max-width: 980px) 100vw, 400px" />
                       </a>
                     )}
                     <div class="stack">
