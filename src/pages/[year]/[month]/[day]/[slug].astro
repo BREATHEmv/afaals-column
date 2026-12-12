@@ -18,10 +18,21 @@ const { post, next, other } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
 const dv = d.lang === 'dv';
-const og = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpg' })).src : undefined;
-const description = (post.body ?? '').replace(/\s+/g, ' ').trim().slice(0, 160);
+const ogImg = d.cover ? await getImage({ src: d.cover, width: 1200, format: 'jpg' }) : undefined;
+const og = ogImg?.src;
+// Plain-text summary for search and link previews: the excerpt if there is one,
+// otherwise the opening words with Markdown (pictures, links, emphasis) taken out.
+const plain = (post.body ?? '')
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+/gm, '')
+  .replace(/[*_`~]+/g, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+const description = d.excerpt ?? (plain.length > 180 ? plain.slice(0, plain.lastIndexOf(' ', 177)) + '…' : plain);
 ---
-<Base title={`${d.title} · Afaal's Column`} description={description} image={og} lang={d.lang}>
+<Base title={`${d.title} · Afaal's Column`} description={description} image={og} imageWidth={ogImg?.attributes.width as number | undefined} imageHeight={ogImg?.attributes.height as number | undefined} imageAlt={d.coverCaption ?? d.title} lang={d.lang} type="article" published={d.date}>
   <article class="post" lang={d.lang} dir={dv ? 'rtl' : 'ltr'}>
     {d.category === 'Ujaala Ukulhas'
       ? <a class="kicker" href="/ujaala-ukulhas/">{d.categoryLabel ?? d.category}</a>

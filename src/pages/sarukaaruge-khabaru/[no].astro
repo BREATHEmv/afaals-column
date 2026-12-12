@@ -14,7 +14,7 @@ const { issue, older, newer } = Astro.props;
 const pages = Array.from({ length: issue.pages }, (_, k) => k + 1);
 const title = `Sarukaaruge Khabaru No ${issue.no}`;
 ---
-<Base title={`${title}, ${issueDate(issue)} · Afaal's Column`} description={`${title}, ${issue.hijri} (${issueDate(issue)}). The Maldives government newspaper, scanned and readable page by page.`} image={pageSrc(issue, 1, true)}>
+<Base title={`${title}, ${issueDate(issue)} · Afaal's Column`} description={`${title}, ${issue.hijri} (${issueDate(issue)}). The Maldives government newspaper, scanned and readable page by page.`} image={`/khabaru/${issue.no}/share.jpg`} imageWidth={1200} imageHeight={630} imageAlt={`Front page of ${title}`}>
   <div class="issue">
     <header class="issue-head">
       <a class="kicker" href="/sarukaaruge-khabaru/">Sarukaaruge Khabaru <span lang="dv" dir="rtl">ސަރުކާރުގެ ޚަބަރު</span></a>

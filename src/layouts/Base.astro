@@ -1,8 +1,19 @@
 ---
 import '../styles/site.css';
-interface Props { title: string; description?: string; image?: string; lang?: string }
-const { title, description = 'Essays, vlogs and narrated posts by Ahmed Afaal, in English and Dhivehi.', image, lang = 'en' } = Astro.props;
+interface Props {
+  title: string; description?: string; lang?: string;
+  // Picture shown when the link is shared (WhatsApp, Facebook, X, Viber…). Pages
+  // without one get the site's own card. Width/height help apps lay it out at once.
+  image?: string; imageWidth?: number; imageHeight?: number; imageAlt?: string;
+  type?: 'website' | 'article'; published?: Date;
+}
+const { title, description = 'Essays, vlogs and narrated posts by Ahmed Afaal, in English and Dhivehi.', lang = 'en', type = 'website', published } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const hasOwn = !!Astro.props.image;
+const image = new URL(Astro.props.image ?? '/share-card.jpg', Astro.site);
+const imageWidth = hasOwn ? Astro.props.imageWidth : 1200;
+const imageHeight = hasOwn ? Astro.props.imageHeight : 630;
+const imageAlt = Astro.props.imageAlt ?? (hasOwn ? title : "Afaal's Column · އަފްޢާލްގެ ކޮލަމް");
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -12,9 +23,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <title>{title}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href={canonical}>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#B04A1A">
+<meta property="og:site_name" content="Afaal's Column">
+<meta property="og:type" content={type}>
+<meta property="og:url" content={canonical}>
+<meta property="og:locale" content={lang === 'dv' ? 'dv_MV' : 'en_GB'}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
-{image && <meta property="og:image" content={new URL(image, Astro.site)}>}
+<meta property="og:image" content={image}>
+{imageWidth && <meta property="og:image:width" content={String(imageWidth)}>}
+{imageHeight && <meta property="og:image:height" content={String(imageHeight)}>}
+<meta property="og:image:alt" content={imageAlt}>
+{published && <meta property="article:published_time" content={published.toISOString()}>}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={image}>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Thaana:wght@400;700&display=swap" rel="stylesheet">
 </head>
