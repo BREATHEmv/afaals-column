@@ -41,7 +41,7 @@ export function teaser(body = '', excerpt?: string, max = 190) {
   const para = body
     .split(/\n\s*\n/)
     .map((x) => x.trim())
-    .find((x) => x && !x.startsWith('!') && !x.startsWith('<') && !/^\d+\./.test(x) && !x.startsWith('-'));
+    .find((x) => x && !x.startsWith('#') && !x.startsWith('!') && !x.startsWith('<') && !/^\d+\./.test(x) && !x.startsWith('-'));
   const text = (para ?? '').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ');
   if (text.length <= max) return text;
   return text.slice(0, text.lastIndexOf(' ', max)).replace(/[,;:،؛]$/, '') + ' …';
