@@ -105,6 +105,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 /* project section */
 .project{max-width:1280px;margin:0 auto;padding:8px max(5vw,16px) 28px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center}
 .project-mark{width:200px;height:auto;display:block}
+.project.no-mark{grid-template-columns:1fr}
 .project-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .project h1{font:700 clamp(32px,4vw,46px)/1.05 'Space Grotesk',sans-serif;margin:0 0 10px}
 .project [lang=dv] h1{font-family:'MV Waheed','Noto Sans Thaana',sans-serif;font-weight:400;line-height:1.5}

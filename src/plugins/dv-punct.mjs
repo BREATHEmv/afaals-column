@@ -10,7 +10,9 @@ export function dvPunct(text) {
     .replace(/\?/g, '؟')
     // curly quotes: mirror them so the opening mark faces the text in RTL
     .replace(/[“”]/g, (m) => (m === '“' ? '\u0000' : '“'))
-    .replace(/\u0000/g, '”');
+    .replace(/\u0000/g, '”')
+    // single curly quotes around Thaana: ‘text’ becomes ’text‘ (an apostrophe inside English is left alone)
+    .replace(/‘([^‘’]*[ހ-޿][^‘’]*)’/g, '’$1‘');
   // straight double quotes in pairs: "text" becomes ”text“
   if ((t.match(/"/g) || []).length % 2 === 0) {
     let open = true;
@@ -19,9 +21,23 @@ export function dvPunct(text) {
   return t;
 }
 
-// Apply to the text between HTML tags (never inside a tag or attribute).
+// Attributes whose text people read: link previews, search results, image descriptions, tooltips.
+const TEXT_ATTRS = /(\s(?:content|alt|title|aria-label)=")([^"]*)(")/g;
+
+function dvPunctAttrs(tag) {
+  return tag.replace(TEXT_ATTRS, (m, a, v, z) => {
+    if (!THAANA.test(v)) return m;
+    const out = dvPunct(v.replace(/&quot;/g, '"').replace(/&#39;/g, "'")).replace(/"/g, '&quot;');
+    return a + out + z;
+  });
+}
+
+// Apply to the text between HTML tags, and to the readable attributes of each tag.
 function dvPunctHtml(html) {
-  return html.split(/(<[^>]*>)/).map((part) => (part.startsWith('<') ? part : dvPunct(part))).join('');
+  return html
+    .split(/(<[^>]*>)/)
+    .map((part) => (part.startsWith('<') ? dvPunctAttrs(part) : dvPunct(part)))
+    .join('');
 }
 
 // Astro integration: after the build, fix Dhivehi punctuation in every page,

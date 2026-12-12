@@ -32,6 +32,7 @@ const t = dv
   </div>
 </section>
 <script>
+  import { dvPunct } from '../plugins/dv-punct.mjs';
   const sec = document.getElementById('comments')!;
   const post = sec.dataset.post!;
   const list = sec.querySelector('.clist:not(.old)')!;
@@ -41,9 +42,9 @@ const t = dv
 
   function item(c: { name: string; body: string; created_at: string }) {
     const li = document.createElement('li');
-    const b = document.createElement('b'); b.textContent = c.name;
+    const b = document.createElement('b'); b.textContent = dvPunct(c.name);
     const t = document.createElement('time'); t.textContent = fmt.format(new Date(c.created_at));
-    const p = document.createElement('p'); p.textContent = c.body;
+    const p = document.createElement('p'); p.textContent = dvPunct(c.body);
     li.append(b, t, p);
     return li;
   }
