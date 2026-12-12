@@ -54,6 +54,9 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .body hr{border:0;border-top:1px solid var(--rule);margin:32px 0}
 .clist.old{margin-bottom:0}
 .body .caption{font-size:14px;color:var(--soft);margin:-14px 0 28px}
+.body blockquote{margin:0 0 24px;padding:16px 22px;border-inline-start:4px solid var(--acc);background:var(--tint);border-radius:0 14px 14px 0}
+.body blockquote p{margin:0}
+.body .archive-note{font-size:15px;color:var(--soft);background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 18px;margin:0 0 28px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:0;list-style:none}
 .tags span{display:inline-block;padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--rule);font-size:14px}
 .next{margin-top:28px;background:var(--tint);border-radius:20px;padding:22px 24px;text-decoration:none;color:var(--ink);display:block}
