@@ -1,7 +1,7 @@
 ---
 title: "Whose responsibility is law enforcement?"
 slug: whose-responsibility-is-law-enforcement
-date: 2025-12-06T09:00:00+05:00
+date: 2026-05-31T09:00:00+05:00
 author: Ahmed Afaal
 lang: en
 category: Tobacco Control
@@ -38,7 +38,7 @@ A law banning smoking in a prohibited area holds no weight if the people there d
 
 This is the deeper meaning of citizenship. Being a citizen is not merely living under the protection of the law. It is helping to uphold the law when it exists for the public good.
 
-If we truly want to make the Maldives a healthier place, each of us must recognize that tobacco control is not just someone else's responsibility. It is our responsibility. It is the responsibility of the mother who wants her child to grow up in an environment free from the scourge of drugs. It is the responsibility of the café owner who wants a clean environment for families. It is the responsibility of teachers, doctors, imams, youth leaders, customs officers, police officers, and parliamentarians, as well as the ordinary passerby on the street who chooses not to turn a blind eye to wrongs, but decides to correct them.
+If we truly want to make the Maldives a healthier place, each of us must recognize that tobacco control is not just someone else's responsibility. It is our responsibility. It is the responsibility of the mother who wants her child to grow up in an environment free from the scourge of tobacco. It is the responsibility of the café owner who wants a clean environment for families. It is the responsibility of teachers, doctors, imams, youth leaders, customs officers, police officers, and parliamentarians, as well as the ordinary passerby on the street who chooses not to turn a blind eye to wrongs, but decides to correct them.
 
 Future generations will not remember whether we used eloquent words. They will remember whether we had the courage to act upon those words.
 
