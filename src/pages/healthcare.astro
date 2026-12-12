@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Feed from '../components/Feed.astro';
+const posts = await getCollection('posts', (p) => !p.data.draft && p.data.category === 'Healthcare');
+---
+<Base title="Healthcare · Afaal's Column" description="Healthcare: writing on patient care and patients' rights, from empowering patients to protecting their privacy.">
+  <header class="project no-mark">
+    <div class="project-text">
+      <div lang="en" dir="ltr">
+        <h1>Healthcare</h1>
+        <p>Writing on patient care and patients' rights: empowering patients, protecting their privacy, and how healthcare can serve people better.</p>
+      </div>
+      <div lang="dv" dir="rtl">
+        <h1>ޞިއްޙަތު</h1>
+        <p>ބަލިމީހުންގެ ޙައްޤުތަކާއި ފަރުވާއާ ބެހޭ ލިޔުންތައް: ބަލިމީހުން ބާރުވެރިކުރުމާއި، އެމީހުންގެ ސިއްރުތައް ރައްކާތެރިކުރުމާއި، ޞިއްޙީ ޚިދުމަތް ރަނގަޅުކުރުން.</p>
+      </div>
+    </div>
+  </header>
+  <Feed posts={posts} />
+</Base>
