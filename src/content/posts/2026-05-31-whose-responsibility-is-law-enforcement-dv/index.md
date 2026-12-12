@@ -8,6 +8,10 @@ category: Tobacco Control
 categoryLabel: ދުންފަތު ކޮންޓްރޯލް
 tags: []
 translationOf: whose-responsibility-is-law-enforcement
+cover: ../2026-05-31-whose-responsibility-is-law-enforcement/generational-ban.jpg
+coverPosition: left center
+coverCrop: false
+coverOnPage: true
 comments: true
 excerpt: "ޤާނޫނެއް ކިތަންމެ ވަރުގަދަ ނަމަވެސް، ހަމައެކަނި އެ ޤާނޫނަކުން ޤައުމެއް ސަލާމަތެއް ނުކުރެވޭނެއެވެ."
 ---

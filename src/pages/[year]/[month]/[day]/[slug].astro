@@ -62,7 +62,7 @@ const description = d.excerpt ?? (plain.length > 180 ? plain.slice(0, plain.last
     </header>
     {d.cover && d.coverOnPage && (
       <figure class="post-cover">
-        <Image src={d.cover} alt={d.coverCaption ?? ''} widths={[600, 1000, 1600, 2200]} sizes="(max-width: 1320px) 100vw, 1240px" />
+        <Image src={d.cover} style={!d.coverCrop ? 'aspect-ratio:auto' : d.coverPosition ? `object-position:${d.coverPosition}` : undefined} alt={d.coverCaption ?? ''} widths={[600, 1000, 1600, 2200]} sizes="(max-width: 1320px) 100vw, 1240px" />
         {d.coverCaption && <figcaption>{d.coverCaption}</figcaption>}
       </figure>
     )}

@@ -31,7 +31,7 @@ const tones = ['tone-sand', 'tone-chestnut', 'tone-apricot', 'tone-white'];
         <article class:list={['block', tones[i % tones.length], { pair }]}>
           {cover && (
             <a class="block-pic" href={postUrl(group[0])} tabindex="-1" aria-hidden="true">
-              <Image src={cover} alt="" widths={[480, 800, 1200]} sizes={pair ? '(max-width: 760px) 100vw, 800px' : '(max-width: 760px) 100vw, 400px'} />
+              <Image src={cover} style={group.find((g) => g.data.cover)?.data.coverPosition ? `object-position:${group.find((g) => g.data.cover)?.data.coverPosition}` : undefined} alt="" widths={[480, 800, 1200]} sizes={pair ? '(max-width: 760px) 100vw, 800px' : '(max-width: 760px) 100vw, 400px'} />
             </a>
           )}
           <div class="block-langs">
