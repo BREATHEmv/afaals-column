@@ -6,8 +6,8 @@ author: Ahmed Afaal
 lang: en
 category: Random thoughts
 tags: [Maldives National University, Staff salaries]
-cover: ./university-placards.jpg
-coverCaption: Placards in front of a university building
+cover: ./protest.jpg
+coverCaption: Administrative staff of the Maldives National University at the protest
 coverOnPage: false
 comments: true
 excerpt: "The administrative staff of the Maldives National University took to the streets over pay. As a member of the University Council, I believe they were misled. So what actually happened?"
