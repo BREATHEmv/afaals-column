@@ -7,8 +7,8 @@ lang: dv
 category: Random thoughts
 categoryLabel: ޚިޔާލުތައް
 tags: []
-cover: ../2011-10-26-why-are-we-protesting/university-placards.jpg
-coverCaption: ޔުނިވަރސިޓީ ޢިމާރާތެއްގެ ކުރިމަތީގައި ޕްލޭކާޑުތައް
+cover: ../2011-10-26-why-are-we-protesting/protest.jpg
+coverCaption: ޔުނިވަރސިޓީގެ އިދާރީ މުވައްޒަފުން އިޙްތިޖާޖުގައި
 coverOnPage: false
 translationOf: why-are-we-protesting
 comments: true
