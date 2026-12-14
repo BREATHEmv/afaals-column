@@ -17,31 +17,21 @@ excerpt: "Three centuries of storms, swells and survival in the Maldives. Kaani 
 
 ## Three centuries of storms, swells and survival in the Maldives
 
-In the early hours of Friday, 11 December 2026, the Maldives experienced something that none of us living today had previously witnessed — the passage of a severe tropical cyclone across our archipelago.
-
-As Cyclone Kaani approached, the nation prepared. Weather bulletins dominated our conversations, emergency services were mobilised, and communities across the country braced themselves for what was to come. Almost everyone had an opinion and analysis of what was to come.
+In the early hours of Friday, 11 December 2026, the Maldives experienced something that none of us living today had previously witnessed — the passage of a severe tropical cyclone across our archipelago. As Cyclone Kaani approached, the nation prepared. Weather bulletins dominated our conversations, emergency services were mobilised, and communities across the country braced themselves for what was to come. Almost everyone had an opinion and analysis of what was to come.
 
 According to the Maldives Meteorological Service, the last comparable cyclone landfall occurred in 1878. That was 148 years ago.
 
-But does that mean the Maldives has been spared from devastating storms for nearly a century and a half?
-
-Our history tells a very different story.
+But does that mean the Maldives has been spared from devastating storms for nearly a century and a half? Our history tells a very different story.
 
 As we begin to assess the consequences of Kaani, perhaps this is an appropriate moment to revisit some of the extraordinary weather events that have shaped our islands, our communities and our relationship with the ocean.
 
 ## A history older than our records
 
-Documented accounts of destructive storms in the Maldives date back at least three centuries.
-
-In 1733, a powerful storm devastated parts of the northern Maldives. Further severe weather events were recorded in 1742, 1752 and 1812.
+Documented accounts of destructive storms in the Maldives date back at least three centuries. In 1733, a powerful storm devastated parts of the northern Maldives. Further severe weather events were recorded in 1742, 1752 and 1812.
 
 In December 1821, another major storm reportedly damaged 27 islands across four northern atolls.
 
-There were no satellites, sophisticated weather instruments or organised national disaster response mechanisms. Communities depended largely on their traditional knowledge of the weather, their understanding of the ocean and their collective resourcefulness.
-
-We do not know precisely how much rain fell, how strong the winds were or what these disasters cost.
-
-But in an economy largely dependent on fishing and agriculture, the destruction of a fishing vessel or a coconut plantation could have consequences lasting generations.
+There were no satellites, sophisticated weather instruments or organised national disaster response mechanisms. Communities depended largely on their traditional knowledge of the weather, their understanding of the ocean and their collective resourcefulness. We do not know precisely how much rain fell, how strong the winds were or what these disasters cost. But in an economy largely dependent on fishing and agriculture, the destruction of a fishing vessel or a coconut plantation could have consequences lasting generations.
 
 ## 1923: Bodu Vissaara
 
@@ -53,43 +43,27 @@ Although we lack the meteorological records necessary to classify this event as 
 
 ## 1955: When the ocean entered our islands
 
-In January 1955, severe weather and ocean inundation devastated several northern islands.
+In January 1955, severe weather and ocean inundation devastated several northern islands. Historical accounts describe widespread destruction in Maakandoodhoo, Maafaru, Miladhoo, Velidhoo and Kinolhas.
 
-Historical accounts describe widespread destruction in Maakandoodhoo, Maafaru, Miladhoo, Velidhoo and Kinolhas.
-
-Homes and kitchens were destroyed. Agricultural land was inundated with seawater, fishing assets were lost, and coastlines were eroded.
-
-In some communities, residents reportedly experienced waist-deep seawater.
+Homes and kitchens were destroyed. Agricultural land was inundated with seawater, fishing assets were lost, and coastlines were eroded. In some communities, residents reportedly experienced waist-deep seawater.
 
 For isolated island communities in the Maldives of 1955, recovery would have been an extraordinary challenge.
 
 ## 1987: The waves that changed Malé
 
-Many Maldivians of my generation will remember the Bodu Raalu of April 1987.
-
-The sea entered the capital, flooding streets, damaging homes, harbour facilities and infrastructure. The international airport at Hulhulé was also affected.
+Many Maldivians of my generation will remember the Bodu Raalu of April 1987. The sea entered the capital, flooding streets, damaging homes, harbour facilities and infrastructure. The international airport at Hulhulé was also affected.
 
 Interestingly, this disaster was not caused by a cyclone crossing the Maldives. Scientific research subsequently identified energetic ocean swells originating in the distant Southern Ocean, coinciding with high tides.
 
-Perhaps the most enduring legacy of this disaster was the construction of Malé's seawall with Japanese assistance.
-
-What we see today as an integral part of the capital's infrastructure is, in many ways, a monument to the lessons of 1987.
+Perhaps the most enduring legacy of this disaster was the construction of Malé's seawall with Japanese assistance. What we see today as an integral part of the capital's infrastructure is, in many ways, a monument to the lessons of 1987.
 
 ## 1991: The great storm we should not forget
 
-On 30 May 1991, a violent storm struck the Maldives, with particularly severe consequences for the southern atolls.
+On 30 May 1991, a violent storm struck the Maldives, with particularly severe consequences for the southern atolls. At Gan, wind-monitoring instruments reached their measurement limit of 90 knots — approximately 167 kilometres per hour. Even the roof of the meteorological station was reportedly blown off.
 
-At Gan, wind-monitoring instruments reached their measurement limit of 90 knots — approximately 167 kilometres per hour.
+Thousands of homes suffered damage. Agricultural land was inundated, and fishing and maritime assets were destroyed. The reported wind speeds were remarkably high, even when considered alongside those associated with Cyclone Kaani, although the measurements are not directly comparable.
 
-Even the roof of the meteorological station was reportedly blown off.
-
-Thousands of homes suffered damage. Agricultural land was inundated, and fishing and maritime assets were destroyed.
-
-The reported wind speeds were remarkably high, even when considered alongside those associated with Cyclone Kaani, although the measurements are not directly comparable.
-
-Yet the 1991 storm receives surprisingly little attention in contemporary conversations about our disaster history.
-
-It is an event that deserves to be remembered, studied and understood.
+Yet the 1991 storm receives surprisingly little attention in contemporary conversations about our disaster history. It is an event that deserves to be remembered, studied and understood.
 
 ## The more recent reminders
 
@@ -99,29 +73,19 @@ In November 2015, Addu recorded an extraordinary 228.4 millimetres of rainfall w
 
 In December 2017, the effects of Cyclone Ockhi damaged properties across 62 islands, despite the cyclone itself not directly crossing our archipelago.
 
-These events occurred within the lifetime of many of us.
-
-They remind us that the absence of direct cyclone landfall does not mean the absence of devastating weather.
+These events occurred within the lifetime of many of us. They remind us that the absence of direct cyclone landfall does not mean the absence of devastating weather.
 
 ## What makes Kaani different?
 
-Kaani is historically significant because of its direct passage across the Maldives as a severe cyclonic storm.
+Kaani is historically significant because of its direct passage across the Maldives as a severe cyclonic storm. But rarity and destructiveness are two different things.
 
-But rarity and destructiveness are two different things.
+Whether Kaani ultimately proves to be among our most destructive weather events will depend on the findings of the ongoing damage assessments. What is already clear, however, is that destructive weather has been part of the Maldivian experience for centuries.
 
-Whether Kaani ultimately proves to be among our most destructive weather events will depend on the findings of the ongoing damage assessments.
-
-What is already clear, however, is that destructive weather has been part of the Maldivian experience for centuries.
-
-Our ancestors endured it with limited resources. Subsequent generations responded by building stronger institutions, better infrastructure and improved systems of protection.
-
-Every generation has inherited lessons from the one before it.
+Our ancestors endured it with limited resources. Subsequent generations responded by building stronger institutions, better infrastructure and improved systems of protection. Every generation has inherited lessons from the one before it.
 
 The question is whether we have preserved those lessons sufficiently, and whether they continue to inform the way we develop our islands today.
 
-Kaani is not the beginning of our story with extreme weather. It is the latest chapter in a story that spans centuries.
-
-Understanding that story is perhaps the first step towards preparing for what lies ahead.
+Kaani is not the beginning of our story with extreme weather. It is the latest chapter in a story that spans centuries. Understanding that story is perhaps the first step towards preparing for what lies ahead.
 
 ---
 
