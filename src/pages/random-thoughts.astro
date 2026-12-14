@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Magazine from '../components/Magazine.astro';
+const posts = await getCollection('posts', (p) => !p.data.draft && p.data.category === 'Random thoughts');
+---
+<Base title="Random Thoughts · Afaal's Column" description="Random Thoughts: opinions and passing reflections on life in the Maldives.">
+  <header class="project no-mark">
+    <div class="project-text">
+      <div lang="en" dir="ltr">
+        <h1>Random Thoughts</h1>
+        <p>Opinions and passing reflections: the things on my mind that don't fit anywhere else.</p>
+      </div>
+      <div lang="dv" dir="rtl">
+        <h1>ޚިޔާލުތައް</h1>
+        <p>ވަކި ބައެއްގެ ތެރެއަށް ނުވަންނަ، ސިކުނޑީގައި ޖެހޭ ޚިޔާލުތަކާއި ފިކުރުތައް.</p>
+      </div>
+    </div>
+  </header>
+  <main class="home section-feed">
+    <Magazine posts={posts} />
+  </main>
+</Base>
