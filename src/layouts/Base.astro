@@ -48,9 +48,17 @@ const imageAlt = Astro.props.imageAlt ?? (hasOwn ? title : "Afaal's Column · އ
 <body>
 <header class="wrap site-head mast">
   <a class="brand" href="/"><b>Afaal's Column</b><span class="dvh" lang="dv" dir="rtl">އަފްޢާލްގެ ކޮލަމް</span></a>
-  <nav class="site-nav"><a href="/ujaala-ukulhas/">Ujaala Ukulhas</a><a href="/tobacco-control/">Tobacco Control</a><a href="/healthcare/">Healthcare</a><a href="/sarukaaruge-khabaru/">The 1940s Archive</a><a href="/about/">About</a></nav>
+  <nav class="site-nav"><a href="/ujaala-ukulhas/">Ujaala Ukulhas</a><a href="/tobacco-control/">Tobacco Control</a><a href="/healthcare/">Healthcare</a><a href="/sarukaaruge-khabaru/">The 1940s Archive</a><details class="nav-more"><summary>More</summary><div class="nav-more-list"><a href="/random-thoughts/">Random Thoughts</a><a href="/beyond-kaani/">Beyond Kaani</a></div></details><a href="/about/">About</a></nav>
 </header>
 <slot />
+<script>
+  // Close the More menu on an outside tap or Escape.
+  const more = document.querySelector<HTMLDetailsElement>('.nav-more');
+  if (more) {
+    document.addEventListener('click', (e) => { if (more.open && !more.contains(e.target as Node)) more.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && more.open) { more.open = false; more.querySelector('summary')?.focus(); } });
+  }
+</script>
 <footer class="site-foot"><div class="wrap">© Ahmed Afaal · afaal.net</div></footer>
 </body>
 </html>

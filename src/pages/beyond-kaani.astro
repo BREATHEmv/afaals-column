@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Magazine from '../components/Magazine.astro';
+const posts = await getCollection('posts', (p) => !p.data.draft && p.data.category === 'Beyond Kaani');
+---
+<Base title="Beyond Kaani · Afaal's Column" description="Beyond Kaani: a series on Cyclone Kaani, extreme weather and how the Maldives prepares for what comes next.">
+  <header class="project no-mark">
+    <div class="project-text">
+      <div lang="en" dir="ltr">
+        <h1>Beyond Kaani</h1>
+        <p>A series on Cyclone Kaani and what comes after: the history of extreme weather in the Maldives, and how we prepare for the next one.</p>
+      </div>
+      <div lang="dv" dir="rtl">
+        <h1>ކާނި ތޫފާނަށް ފަހު</h1>
+        <p>ކާނި ތޫފާނާއި އޭގެ ފަހުން: ދިވެހިރާއްޖޭގައި ހިނގާފައިވާ ސަޚްތު މޫސުމުގެ ތާރީޚާއި، އަންނަ ހާދިސާއަށް ތައްޔާރުވާނެ ގޮތް.</p>
+      </div>
+    </div>
+  </header>
+  <main class="home section-feed">
+    <Magazine posts={posts} />
+  </main>
+</Base>
