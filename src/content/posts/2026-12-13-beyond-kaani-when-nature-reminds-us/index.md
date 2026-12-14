@@ -15,7 +15,7 @@ comments: true
 excerpt: "Three centuries of storms, swells and survival in the Maldives. Kaani is not the beginning of our story with extreme weather. It is the latest chapter."
 ---
 
-*Three centuries of storms, swells and survival in the Maldives*
+## Three centuries of storms, swells and survival in the Maldives
 
 In the early hours of Friday, 11 December 2026, the Maldives experienced something that none of us living today had previously witnessed — the passage of a severe tropical cyclone across our archipelago.
 
