@@ -196,9 +196,9 @@ excerpt: "މާދަމާ އިތުރު އާލަމީ ވަބާއަކާ ކުރިމަތ
 4. 2024 – [Second Joint External Evaluation of International Health Regulations capacities](https://www.who.int/maldives/news/detail/29-09-2024-maldives-advances-health-security-and-international-health-regulations-core-capacities-with-second-joint-external-evaluation-(jee))
 5. 2025 – [Enhancing health emergency response through civil-military collaboration](https://www.who.int/maldives/news/detail/19-06-2025-enhancing-health-emergency-response-through-civil-military-collaboration-in-maldives)
 6. 2025 – [Maldives advances a unified vision for national health security](https://www.who.int/maldives/news/detail/03-12-2025-maldives-advances-a-unified-vision-for-national-health-security)
-7. 2026 – From plan to practice: Maldives puts its National Health Emergency Response Operations Plan to the test
+7. 2026 – [From plan to practice: Maldives puts its National Health Emergency Response Operations Plan to the test](https://www.who.int/maldives/news/detail/28-04-2026-from-plan-to-practice--maldives-puts-its-national-health-emergency-response-operations-plan-to-the-test)
 8. 2026 – [Maldives advances its National Action Plan for Health Security](https://www.who.int/southeastasia/news/detail/20-05-2026-maldives-advances-national-action-plan-for-health-security-(naphs)-through-landmark-national-multi-sectoral-workshop)
-9. 2026 – Strengthening disease surveillance and outbreak preparedness in Maldives
+9. 2026 – [Strengthening disease surveillance and outbreak preparedness in Maldives](https://www.who.int/maldives/news/detail/15-10-2026-strengthening-disease-surveillance-and-outbreak-preparedness-in-maldives-through-multisource-collaborative-surveillance)
 10. 2026 – [WHO guidance on institutionalising national simulation exercise programmes](https://www.who.int/publications/i/item/9789240119208)
 
 </div>
