@@ -194,3 +194,20 @@ The knowledge we acquired during COVID-19 is a national asset.
 Let us preserve it, build upon it and pass it on.
 
 The true measure of our success in responding to COVID-19 may ultimately be not how well we managed the last pandemic, but how well that experience prepares us for the next one.
+
+<div class="references">
+
+## Sources
+
+1. 2021 – [Navigating the health system in responding to health workforce challenges of the COVID-19 pandemic: the case of Maldives](https://pubmed.ncbi.nlm.nih.gov/33694207/)
+2. 2023 – [Maldives COVID-19 Response: A Summary — Ministry of Health](https://health.gov.mv/storage/uploads/bVw9OLqv/0vzbhf0z.pdf)
+3. 2024 – [WHO: Maldives primary health care case study in the context of COVID-19](https://ahpsr.who.int/publications/i/item/maldives-a-primary-health-care-case-study-in-the-context-of-the-covid-19-pandemic)
+4. 2024 – [Second Joint External Evaluation of International Health Regulations capacities](https://www.who.int/maldives/news/detail/29-09-2024-maldives-advances-health-security-and-international-health-regulations-core-capacities-with-second-joint-external-evaluation-(jee))
+5. 2025 – [Enhancing health emergency response through civil-military collaboration](https://www.who.int/maldives/news/detail/19-06-2025-enhancing-health-emergency-response-through-civil-military-collaboration-in-maldives)
+6. 2025 – [Maldives advances a unified vision for national health security](https://www.who.int/maldives/news/detail/03-12-2025-maldives-advances-a-unified-vision-for-national-health-security)
+7. 2026 – From plan to practice: Maldives puts its National Health Emergency Response Operations Plan to the test
+8. 2026 – [Maldives advances its National Action Plan for Health Security](https://www.who.int/southeastasia/news/detail/20-05-2026-maldives-advances-national-action-plan-for-health-security-(naphs)-through-landmark-national-multi-sectoral-workshop)
+9. 2026 – Strengthening disease surveillance and outbreak preparedness in Maldives
+10. 2026 – [WHO guidance on institutionalising national simulation exercise programmes](https://www.who.int/publications/i/item/9789240119208)
+
+</div>
