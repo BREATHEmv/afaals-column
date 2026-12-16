@@ -1,4 +1,6 @@
-// Comment approval page at /admin/ — protected by the ADMIN_PASSWORD secret
+import { setupViews } from './views.js';
+
+// Comment approval page (and readership table) at /admin/ — protected by the ADMIN_PASSWORD secret
 // (Cloudflare: Worker → Settings → Variables and Secrets). The browser asks for
 // a user name and password; any user name works, the password must match.
 
@@ -32,6 +34,7 @@ h1{font:600 26px/1.2 Georgia,serif;margin:0 0 4px}h2{font-size:15px;text-transfo
 .m{font-size:13px;color:#7a6659}.m a{color:#B04A1A}
 .b{white-space:pre-wrap;margin:8px 0 12px;font-family:Faruma,Inter,system-ui,sans-serif;unicode-bidi:plaintext}
 form{display:inline}button{font:600 14px Inter,system-ui,sans-serif;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;margin-right:6px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #eadfd3;border-radius:10px;overflow:hidden;font-size:14px}td,th{padding:8px 12px;border-bottom:1px solid #f1e8de;text-align:left}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#7a6659}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td a{color:#2B1A12;font-family:Faruma,Inter,system-ui,sans-serif}
 .ok{background:#2B1A12;color:#fff}.no{background:#f1e4d8;color:#6B3A1F}.empty{color:#7a6659}
 </style></head><body><main>${body}</main></body></html>`,
     { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...extra } });
@@ -67,9 +70,22 @@ export async function admin(request, env, setup) {
 <div class="b">${esc(c.body)}</div>
 ${c.status === 'pending' ? btn('approve', 'Approve', 'ok') : btn('hide', 'Hide again', 'no')}${btn('delete', 'Delete', 'no', true)}</div>`;
   };
+  // Readership: live reads (D1) plus reads carried over from WordPress, highest first.
+  await setupViews(env);
+  const { results: counted } = await env.DB.prepare('SELECT post, count FROM views').all();
+  const live = Object.fromEntries(counted.map((r) => [r.post, r.count]));
+  const rows = Object.entries(posts)
+    .map(([id, p]) => ({ id, ...p, live: live[id] ?? 0, total: (live[id] ?? 0) + (p.oldViews ?? 0) }))
+    .sort((a, b) => b.total - a.total);
+  const fmt = (n) => n.toLocaleString('en-US');
+  const readership = `<h2>Readership</h2><p class="m">Reads per article page since the new site went up, plus any count brought over from WordPress. One read per browser every 12 hours; bots are left out.</p>
+<table><tr><th>Article</th><th>Lang</th><th style="text-align:right">Total</th><th style="text-align:right">New site</th></tr>
+${rows.map((r) => `<tr><td><a href="${esc(r.url)}" target="_blank" dir="auto">${esc(r.title)}</a></td><td>${r.lang === 'dv' ? 'DV' : 'EN'}</td><td class="n"><b>${fmt(r.total)}</b></td><td class="n">${fmt(r.live)}</td></tr>`).join('')}
+</table>`;
   const pending = results.filter((c) => c.status === 'pending');
   const approved = results.filter((c) => c.status === 'approved');
   return page(`<h1>Comments</h1><p class="m">New comments wait here until you approve them.</p>
 <h2>Waiting (${pending.length})</h2>${pending.map(card).join('') || '<p class="empty">Nothing waiting.</p>'}
-<h2>Approved (${approved.length})</h2>${approved.map(card).join('') || '<p class="empty">None yet.</p>'}`);
+<h2>Approved (${approved.length})</h2>${approved.map(card).join('') || '<p class="empty">None yet.</p>'}
+${readership}`);
 }
