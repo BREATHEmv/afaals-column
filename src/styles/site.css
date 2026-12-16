@@ -358,6 +358,10 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 /* Series note and references at the end of an article */
 .body .series-note{font-size:16px;color:var(--soft);background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:6px 20px;margin:0 0 32px}
 .body .series-note p{margin:14px 0}
+.body .plan-download{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--acc);border-radius:14px;padding:6px 20px;margin:32px 0}
+.body .plan-download p{margin:14px 0}
+.body .plan-download a{font-weight:600}
+[dir=rtl] .body .plan-download,.body[dir=rtl] .plan-download{border-left:1px solid var(--rule);border-right:4px solid var(--acc)}
 .body .references{font-size:15px;line-height:1.6}
 .body .references h2{margin-top:8px}
 .body .references ol>li{overflow-wrap:anywhere}
