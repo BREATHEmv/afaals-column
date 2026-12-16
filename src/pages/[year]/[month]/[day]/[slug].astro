@@ -58,7 +58,7 @@ const description = d.excerpt ?? (plain.length > 180 ? plain.slice(0, plain.last
         <span>{d.author}</span>
         <time datetime={d.date.toISOString()}>{dateLabel(d.date, d.lang)}</time>
         <span>{readLabel(post.body, d.lang)}</span>
-        <span class="reads" data-post={post.id} data-old={d.oldViews} data-one={dv ? 'ފަހަރު ކިޔާލާފައި' : 'read'} data-many={dv ? 'ފަހަރު ކިޔާލާފައި' : 'reads'} hidden></span>
+        <span class="reads" data-post={post.id} data-old={d.oldViews} data-one={dv ? 'ފަހަރު ކިޔާފައި' : 'read'} data-many={dv ? 'ފަހަރު ކިޔާފައި' : 'reads'} hidden></span>
       </div>
     </header>
     {d.cover && d.coverOnPage && (
