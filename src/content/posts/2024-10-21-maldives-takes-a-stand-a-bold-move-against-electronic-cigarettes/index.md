@@ -12,6 +12,7 @@ coverOnPage: true
 oldUrl: https://ahmedafaal.net/2024/10/21/maldives-takes-a-stand-a-bold-move-against-electronic-cigarettes/
 comments: true
 excerpt: "The Maldives has banned e-cigarettes outright. A commendable step, but the tobacco epidemic still needs a full set of measures to match it."
+oldViews: 51  # all-time views on WordPress (ahmedafaal.net)
 ---
 
 ## A Landmark Decision

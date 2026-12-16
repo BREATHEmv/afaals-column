@@ -16,6 +16,7 @@ oldComments:
     body: |-
       This is going where our children should be.
       The best Educational plan I have seen so far. I hope this will help the people who are doing the syllabus. Remember we will need very good teaches for this system.
+oldViews: 142  # all-time views on WordPress (ahmedafaal.net)
 ---
 
 In light of the evolving educational landscape and the visionary initiatives put forth by our new government, it is imperative to reevaluate our current academic rewards system. While acknowledging the importance of academic excellence, I advocate for a paradigm shift away from the exclusive top 10 rewards system. Instead, I propose the implementation of a holistic recognition framework that not only applauds the academic cream of the crop but also celebrates the diverse talents and potential within every student, including those who may not shine brightly in traditional academic pursuits.
