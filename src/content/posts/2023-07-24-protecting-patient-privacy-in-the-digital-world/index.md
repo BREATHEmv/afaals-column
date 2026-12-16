@@ -10,6 +10,7 @@ cover: ./patient-privacy.jpg
 coverOnPage: false
 oldUrl: https://ahmedafaal.net/2023/07/24/protecting-patient-privacy-in-the-digital-world/
 comments: true
+oldViews: 9  # all-time views on WordPress (ahmedafaal.net)
 ---
 
 This article was first published in [Adhadhu Online English Edition](https://english.adhadhu.com/report/38326)

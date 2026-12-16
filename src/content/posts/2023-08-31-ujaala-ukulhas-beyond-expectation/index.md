@@ -10,6 +10,7 @@ cover: ./online-meeting-2022-09-24.jpg
 coverOnPage: false
 oldUrl: https://ahmedafaal.net/2023/08/31/ujaala-ukulhas-beyond-expectation/
 comments: true
+oldViews: 6  # all-time views on WordPress (ahmedafaal.net)
 ---
 
 Following on from the first article on this project, [the idea …](/2022/11/05/ujaala-ukulhas-the-idea/) what followed was beyond what I expected.

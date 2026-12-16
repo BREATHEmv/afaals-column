@@ -10,6 +10,7 @@ cover: ./patient-family-nurse.jpg
 coverOnPage: false
 oldUrl: https://ahmedafaal.net/2023/11/28/empowering-patients-in-healthcare-a-path-to-informed-decision-making-and-improved-outcomes/
 comments: true
+oldViews: 10  # all-time views on WordPress (ahmedafaal.net)
 ---
 
 In the realm of healthcare, a powerful transformation is underway that aims to put patients at the center of their own care. Empowering patients in healthcare is not just a buzzword; it is a paradigm shift that recognizes the importance of engaging patients in decision-making, providing them with knowledge, and fostering a sense of ownership over their health. This article delves into the significance of patient empowerment, explores key strategies for achieving it, and highlights its potential benefits for individuals and the healthcare system as a whole.

@@ -11,6 +11,7 @@ cover: ./first-meeting-ukulhas-hope.jpg
 coverCaption: Photo from the first meeting with Ukulhas Hope
 oldUrl: https://ahmedafaal.net/2022/11/05/ujaala-ukulhas-the-idea/
 comments: true
+oldViews: 59  # all-time views on WordPress (ahmedafaal.net)
 ---
 
 
