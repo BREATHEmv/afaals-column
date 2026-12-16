@@ -58,6 +58,7 @@ const description = d.excerpt ?? (plain.length > 180 ? plain.slice(0, plain.last
         <span>{d.author}</span>
         <time datetime={d.date.toISOString()}>{dateLabel(d.date, d.lang)}</time>
         <span>{readLabel(post.body, d.lang)}</span>
+        <span class="reads" data-post={post.id} data-old={d.oldViews} data-one={dv ? 'ފަހަރު ކިޔާލާފައި' : 'read'} data-many={dv ? 'ފަހަރު ކިޔާލާފައި' : 'reads'} hidden></span>
       </div>
     </header>
     {d.cover && d.coverOnPage && (
@@ -99,5 +100,31 @@ const description = d.excerpt ?? (plain.length > 180 ? plain.slice(0, plain.last
       </aside>
     </div>
   </article>
+  <script>
+    // Read counter: adds one read per browser every 12 hours, then shows the total
+    // (live count + any count carried over from WordPress) in the article's meta line.
+    const el = document.querySelector<HTMLElement>('.reads');
+    if (el) {
+      const post = el.dataset.post!;
+      const old = Number(el.dataset.old) || 0;
+      const key = `read:${post}`;
+      let last = 0;
+      try { last = Number(localStorage.getItem(key)) || 0; } catch {}
+      const fresh = Date.now() - last > 12 * 3600 * 1000 && !navigator.webdriver;
+      fetch(fresh ? '/api/views' : `/api/views?post=${encodeURIComponent(post)}`, fresh
+        ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ post }) }
+        : undefined)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((res) => {
+          if (!res) return;
+          if (fresh) try { localStorage.setItem(key, String(Date.now())); } catch {}
+          const n = (res.count || 0) + old;
+          if (n < 1) return;
+          el.textContent = `${n.toLocaleString('en-US')} ${n === 1 ? el.dataset.one : el.dataset.many}`;
+          el.hidden = false;
+        })
+        .catch(() => {});
+    }
+  </script>
   {d.comments && <Comments postId={post.id} lang={d.lang} old={d.oldComments} />}
 </Base>

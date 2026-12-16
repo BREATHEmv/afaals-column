@@ -366,3 +366,4 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .body .references h2{margin-top:8px}
 .body .references ol>li{overflow-wrap:anywhere}
 .body .references [dir=ltr]{text-align:left;font-family:Inter,sans-serif}
+.reads[hidden]{display:none}

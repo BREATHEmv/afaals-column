@@ -29,6 +29,8 @@ const posts = defineCollection({
       oldComments: z
         .array(z.object({ name: z.string(), date: z.coerce.date(), body: z.string() }))
         .default([]),
+      // Reads counted on the old WordPress site; added to the live count on the page.
+      oldViews: z.number().int().nonnegative().default(0),
       audio: z.string().optional(),
       video: z.string().optional(),
       draft: z.boolean().default(false),
