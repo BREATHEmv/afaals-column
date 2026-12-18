@@ -93,7 +93,7 @@ Kaani is not the beginning of our story with extreme weather. It is the latest c
 
 *Beyond Kaani* is a four-part series exploring the history of extreme weather in the Maldives, the science behind our vulnerability, the economic consequences of disasters and our preparedness for the future.
 
-In Part II, *The Anatomy of Our Vulnerability*, we will explore why our islands remain so exposed to the forces of nature, even when the storms themselves are thousands of kilometres away.
+In Part II, [*The Anatomy of Our Vulnerability*](/2026/12/18/beyond-kaani-the-anatomy-of-our-vulnerability/), we explore why our islands remain so exposed to the forces of nature, even when the storms themselves are thousands of kilometres away.
 
 This series focuses on meteorological and weather-related disasters, excluding earthquake-generated events such as the 2004 Indian Ocean tsunami.
 
