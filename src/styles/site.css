@@ -367,3 +367,19 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .body .references ol>li{overflow-wrap:anywhere}
 .body .references [dir=ltr]{text-align:left;font-family:Inter,sans-serif}
 .reads[hidden]{display:none}
+/* data tables (Beyond Kaani Part III onward): scroll sideways on phones, never squash */
+.body .data-table{margin:8px 0 30px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.body .data-table table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;font-size:15.5px;line-height:1.5}
+.body .data-table th{background:var(--chest);color:#fff;font-weight:600;text-align:start;padding:12px 16px;font-size:14px;letter-spacing:.02em}
+.body .data-table td{padding:12px 16px;border-top:1px solid var(--rule);vertical-align:top}
+.body .data-table tr:nth-child(even) td{background:var(--tint)}
+.body .data-table td strong{color:var(--acc);font-weight:700}
+.body .data-table td:last-child{font-weight:500}
+.body .data-table [align=right],.body .data-table td[style*=right],.body .data-table th[style*=right]{text-align:end!important}
+.body .data-table td[style*=right] strong{font:700 20px/1 'Space Grotesk',sans-serif}
+.body .data-table .table-note{font-size:14px;color:var(--soft);margin:10px 2px 0}
+.post[lang=dv] .body .data-table table{font-size:17px;line-height:1.8}
+.post[lang=dv] .body .data-table th{font-family:'MV Waheed','Noto Sans Thaana',sans-serif;font-weight:400;font-size:16px;letter-spacing:0}
+.post[lang=dv] .body .data-table .table-note{font-size:15.5px}
+@media(max-width:640px){.body .data-table table{min-width:560px}.body .data-table table:has(th:nth-child(2):last-child){min-width:0}}
+.body ul+p{margin-top:22px}
