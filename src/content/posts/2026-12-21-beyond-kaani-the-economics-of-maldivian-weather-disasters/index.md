@@ -7,7 +7,7 @@ lang: en
 category: Beyond Kaani
 tags: [Cyclone Kaani, Extreme weather, Disaster economics, Climate change]
 cover: ./economics-of-weather-disasters.jpg
-coverCaption: "Counting the cost: documented losses from weather disasters in the Maldives, and what we know about Cyclone Kaani so far"
+coverCaption: "Documented losses from weather disasters in the Maldives, and what we know about Cyclone Kaani so far"
 coverPosition: center
 coverCrop: false
 coverOnPage: true
