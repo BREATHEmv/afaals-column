@@ -6,8 +6,9 @@ author: Ahmed Afaal
 lang: en
 category: Tobacco Control
 tags: [Generational ban]
-cover: ./generational-ban-cover.jpg
+cover: ./generational-ban.jpg
 coverCaption: The Maldives generational tobacco ban covers everyone born on or after 1 January 2007
+coverPosition: left center
 coverCrop: false
 coverOnPage: true
 comments: true

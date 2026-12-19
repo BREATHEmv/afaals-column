@@ -8,7 +8,8 @@ category: Tobacco Control
 categoryLabel: ދުންފަތު ކޮންޓްރޯލް
 tags: []
 translationOf: a-national-pledge-for-healthier-generations
-cover: ../2026-04-16-a-national-pledge-for-healthier-generations/generational-ban-cover.jpg
+cover: ../2026-04-16-a-national-pledge-for-healthier-generations/generational-ban.jpg
+coverPosition: left center
 coverCrop: false
 coverOnPage: true
 comments: true
