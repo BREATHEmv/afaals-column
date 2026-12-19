@@ -6,10 +6,8 @@ author: Ahmed Afaal
 lang: en
 category: Tobacco Control
 tags: [Generational ban]
-cover: ./generational-ban.jpg
-coverCaption: The Maldives generational tobacco ban covers everyone born on or after 1 January 2007
-coverPosition: left center
-coverCrop: false
+cover: ./cafe-no-smoking.jpg
+coverCaption: Upholding the law is everyone’s job, starting with the café owner who speaks up
 coverOnPage: true
 comments: true
 excerpt: "No matter how strong a law is, a law alone cannot save a nation. The generational tobacco ban needs all of us to uphold it."
