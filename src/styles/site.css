@@ -384,3 +384,11 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .post[lang=dv] .body .data-table .table-note{font-size:15.5px}
 @media(max-width:640px){.body .data-table table{min-width:560px}.body .data-table table:has(th:nth-child(2):last-child){min-width:0}}
 .body ul+p{margin-top:22px}
+/* two photos side by side with captions (Beyond Kaani Part IV); stacked on phones */
+.body .photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0 30px}
+.body .photo-pair img{margin:0;aspect-ratio:16/9;object-fit:cover;width:100%}
+.body .photo-pair .pair-cap{margin:10px 2px 0;font-size:14.5px;line-height:1.5;color:var(--soft)}
+.body .photo-pair .pair-cap strong{display:block;color:var(--ink);font-weight:600;font-size:15.5px}
+.post[lang=dv] .body .photo-pair .pair-cap{font-size:16px;line-height:1.7}
+.post[lang=dv] .body .photo-pair .pair-cap strong{font-family:'MV Waheed','Noto Sans Thaana',sans-serif;font-weight:400;font-size:18px}
+@media(max-width:640px){.body .photo-pair{grid-template-columns:1fr}}

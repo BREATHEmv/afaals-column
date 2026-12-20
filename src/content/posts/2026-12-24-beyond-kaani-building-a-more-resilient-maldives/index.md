@@ -70,6 +70,23 @@ However, seawalls alone cannot address all our vulnerabilities.
 
 Our approach must incorporate effective drainage systems, appropriate building standards, coastal vegetation, permeable surfaces and the protection of coral reefs.
 
+<div class="photo-pair">
+<div>
+
+![Tetrapod breakwater along a coastal road](./engineered-protection.jpg)
+
+<p class="pair-cap"><strong>Engineered protection</strong>Seawalls, breakwaters and resilient infrastructure.</p>
+
+</div>
+<div>
+
+![An island chain ringed by reef and lagoon](./natural-protection.jpg)
+
+<p class="pair-cap"><strong>Natural protection</strong>Coral reefs, beaches and coastal vegetation.</p>
+
+</div>
+</div>
+
 The World Bank's 2024 Maldives Country Climate and Development Report advocates island-specific adaptation measures, combining engineered infrastructure and nature-based solutions according to local conditions.
 
 We should increasingly assess new development projects not only on their immediate economic benefits, but also on whether they increase or reduce our long-term exposure to disasters.
