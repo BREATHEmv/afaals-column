@@ -47,7 +47,7 @@ The reasons are partly structural. We are a small, import-dependent market sprea
 
 The tobacco industry understands this terrain very well. In a country like ours, it rarely attacks public health head-on. It does not need to. Instead it works through arguments that sound reasonable: revenue is falling, smuggling is rising, tourists will stay away, small traders are suffering. These arguments are advanced by others, in Parliament and in the media, and they are rarely tested against independent evidence.
 
-The Global Tobacco Industry Interference Index tells the same story. Year after year, the Maldives’ score has hardly improved. Our laws have advanced. Our protection of policy-making from the industry has not.
+The Global Tobacco Industry Interference Index tells a similar story. The Maldives’ score barely moved from 2020 to 2023. It improved in 2025, but that was before Parliament halved the cigarette duty. Our laws have advanced. The safeguards that keep the industry out of policy-making have not.
 
 ## The frustrations
 
