@@ -1,12 +1,12 @@
 ---
-title: "Why I founded BREATHE"
+title: "Why we founded BREATHE"
 slug: why-i-founded-breathe
 date: 2026-12-22T14:00:00+05:00
 author: Ahmed Afaal
 lang: en
 category: Tobacco Control
 tags: [BREATHE, FCTC, Tobacco taxation]
-cover: ./why-i-founded-breathe-cover.jpg
+cover: ./why-we-founded-breathe-cover.jpg
 coverCrop: false
 coverOnPage: true
 comments: true

@@ -8,7 +8,7 @@ category: Tobacco Control
 categoryLabel: ދުންފަތު ކޮންޓްރޯލް
 tags: []
 translationOf: why-i-founded-breathe
-cover: ../2026-12-22-why-i-founded-breathe/why-i-founded-breathe-cover.jpg
+cover: ../2026-12-22-why-i-founded-breathe/why-we-founded-breathe-cover.jpg
 coverCrop: false
 coverOnPage: true
 comments: true
