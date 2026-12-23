@@ -19,7 +19,7 @@ In September 2026 my term as a member of the National Tobacco Control Board came
 
 It was not an easy decision. I had sat on that Board since the day it was formed as a tobacco control expert. For nearly three decades, tobacco control in the Maldives has been a large part of who I am. Walking away from the one seat at the official table felt, to some people, like walking away from the cause.
 
-It was the opposite. I stepped out because I had come to believe the cause needed something the official table could not give it: an independent voice. A few weeks later, a small group of us founded BREATHE, the first organisation in the Maldives devoted solely to tobacco and nicotine control. This is the story of why.
+It was the opposite. I stepped out because I had come to believe the cause needed something the official table could not give it: an independent voice. A few weeks later, a small group of us founded [BREATHE](https://breathemv.org), the first organisation in the Maldives devoted solely to tobacco and nicotine control. This is the story of why.
 
 ## Over two decades on the inside
 
@@ -73,7 +73,7 @@ The name stands for Building Research, Evidence and Advocacy for Tobacco-free He
 
 ## What BREATHE is for
 
-BREATHE exists to do the things no one else in the country is set up to do:
+[BREATHE](https://breathemv.org) exists to do the things no one else in the country is set up to do:
 
 - **Build the evidence.** Publish independent research and policy briefs on the questions that matter, starting with tobacco taxation and the duty-free allowance.
 - **Watch the industry.** Monitor tobacco industry interference under FCTC Article 5.3, and keep it in public view.
