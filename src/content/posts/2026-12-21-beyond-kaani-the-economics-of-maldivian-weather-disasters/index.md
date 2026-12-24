@@ -131,7 +131,7 @@ That brings me to the fourth and final article of this series: how we can transl
 
 *Beyond Kaani* is a four-part series exploring the history of extreme weather in the Maldives, the science behind our vulnerability, the economic consequences of disasters and our preparedness for the future.
 
-Next in the series: *Beyond Kaani – Part IV | Preparing for the Next One*.
+Next in the series: [Part IV, *Building a More Resilient Maldives*](/2026/12/24/beyond-kaani-building-a-more-resilient-maldives/).
 
 </div>
 
