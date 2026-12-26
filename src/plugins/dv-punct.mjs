@@ -6,7 +6,8 @@ export function dvPunct(text) {
   if (typeof text !== 'string' || !THAANA.test(text)) return text;
   let t = text
     .replace(/(?<!\d),|,(?!\d)/g, '،')   // comma, but keep 1,000
-    .replace(/;/g, '؛')
+    // semicolon, but keep the one that ends an HTML entity such as &#39; or &amp;
+    .replace(/&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);|;/gi, (m) => (m === ';' ? '؛' : m))
     .replace(/\?/g, '؟')
     // curly quotes: mirror them so the opening mark faces the text in RTL
     .replace(/[“”]/g, (m) => (m === '“' ? '\u0000' : '“'))

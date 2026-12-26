@@ -72,6 +72,8 @@ excerpt: "ދިވެހިރާއްޖޭގެ ވެކްސިން ދިނުމުގެ ދަތ�
 <div dir="ltr" lang="en">
 
 1. World Health Organization, Regional Office for South-East Asia (1979). [Thirty-first annual report of the Regional Director to the Regional Committee for South-East Asia, 1 July 1978 – 30 June 1979](https://iris.who.int/handle/10665/126779). Document SEA/RC32/2, Expanded Programme on Immunization, [p. 53](https://iris.who.int/server/api/core/bitstreams/e3067f8a-e3ac-4d4b-b9df-c88e832d2390/content#page=23).
+2. World Health Organization, Regional Office for South-East Asia (2017). [A killer nailed: a reconstruction of Maldives' triumph over measles](https://iris.who.int/handle/10665/258736), pp. 12 and 15.
+3. UNICEF (1994). [Recommendation for funding from general resources and supplementary funds for a programme in the Asia region](https://digitallibrary.un.org/record/190876/files/E_ICEF_1994_P_L.17-EN.pdf) (Maldives). Document E/ICEF/1994/P/L.17, p. 3.
 
 </div>
 
