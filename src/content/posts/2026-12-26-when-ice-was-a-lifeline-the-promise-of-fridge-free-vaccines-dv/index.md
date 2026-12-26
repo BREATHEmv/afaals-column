@@ -64,3 +64,15 @@ excerpt: "ދިވެހިރާއްޖޭގެ ވެކްސިން ދިނުމުގެ ދަތ�
 އޭރުގެ އެ އިސްވާރުން ތަޙައްމަލުކުރި ބުރަ ދަތިތަކަށް، މިއަދު ސައިންސުގެ ޒަރީޢާއިން މިދަނީ ޙައްލުތައް ހޯދައިދެމުންނެވެ.
 
 އިއްޔެ، ޓެކްނޮލޮޖީގެ ނިކަމެތިކަން ފޫބެއްދީ އިންސާނުން ކުރި އާދަޔާޚިލާފު ބުރަ މަސައްކަތުންނެވެ. މާދަމާ، ޓެކްނޮލޮޖީގެ ސަބަބުން އެ ބުރަ ކުރިމަގުގައި ލުއިވެގެން ހިނގައިދާނެއެވެ. އަދި ދިވެހިރާއްޖެ ފަދަ ޤައުމުތަކަށް، ފިނިކުރަން ނުޖެހޭ ވެކްސިން ފަދަ އީޖާދުތައް މިހާ މުހިންމު ވަނީވެސް މި ސަބަބަށްޓަކައެވެ.
+
+<div class="references">
+
+## މަސްދަރުތައް
+
+<div dir="ltr" lang="en">
+
+1. World Health Organization, Regional Office for South-East Asia (1979). [Thirty-first annual report of the Regional Director to the Regional Committee for South-East Asia, 1 July 1978 – 30 June 1979](https://iris.who.int/handle/10665/126779). Document SEA/RC32/2, Expanded Programme on Immunization, [p. 53](https://iris.who.int/server/api/core/bitstreams/e3067f8a-e3ac-4d4b-b9df-c88e832d2390/content#page=23).
+
+</div>
+
+</div>

@@ -65,3 +65,11 @@ Universal immunisation in the Maldives was not achieved because we had sophistic
 Science is now finding solutions to some of the very hardships those pioneers endured.
 
 Yesterday, it took extraordinary human effort to overcome the limitations of technology. Tomorrow, technology may finally ease that burden. And that is why innovations such as fridge-free vaccines matter so much to countries like ours.
+
+<div class="references">
+
+## References
+
+1. World Health Organization, Regional Office for South-East Asia (1979). [Thirty-first annual report of the Regional Director to the Regional Committee for South-East Asia, 1 July 1978 – 30 June 1979](https://iris.who.int/handle/10665/126779). Document SEA/RC32/2, Expanded Programme on Immunization, [p. 53](https://iris.who.int/server/api/core/bitstreams/e3067f8a-e3ac-4d4b-b9df-c88e832d2390/content#page=23).
+
+</div>
