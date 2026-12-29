@@ -41,7 +41,7 @@ The findings, published by Dr Ahmed Abdulla in *Kidney360* in 2023, documented p
 
 The Government has made considerable investments in expanding dialysis services across the country.
 
-In July 2025, a new 30-bed dialysis centre was inaugurated in Hulhumalé. In January 2026, the Minister of Health announced that dialysis services had been established on ten islands over the preceding two years. Further investments have since been made in regional facilities.
+In July 2025, a new 30-bed dialysis centre was inaugurated in Hulhumalé. In January 2026, the Minister of Health announced that dialysis services had been established on nine islands over the preceding two years. Further investments have since been made in regional facilities.
 
 These investments deserve recognition. For a patient who can now return to their island, reunite with their family, resume employment or simply sleep in their own bed after treatment, the value of a dialysis centre extends well beyond anything captured in a financial statement.
 
@@ -135,8 +135,9 @@ And the 624 hours of someone's life, every year, that we were able to give back.
 
 1. Abdulla A, Shiham I, Davids MR (2023). [Global Dialysis Perspective: Maldives](https://pmc.ncbi.nlm.nih.gov/articles/PMC10695643/). *Kidney360*.
 2. The President's Office (27 July 2025). [President inaugurates Hulhumalé Dialysis Centre](https://presidency.gov.mv/Press/Article/34448).
-3. Abdul Raheem R, Moosa S (2022). [Maldives STEPS Survey 2020–2021](https://health.gov.mv/storage/uploads/Z7wzRgwW/a5jpqu7v.pdf). Ministry of Health.
-4. KDIGO (2024). [Key Takeaways from the KDIGO 2024 CKD Guideline](https://kdigo.org/wp-content/uploads/2025/01/Key-Takeaways_KDIGO-2024-CKD-Guideline_People-Living-with-CKD.pdf).
-5. Atoll Times (July 2026). [President ratifies human organ transplantation law](https://atolltimes.mv/post/news/16619).
+3. The Edition (5 January 2026). [39 new hospitals under construction across Maldives: Health Minister](https://edition.mv/news/47251).
+4. Abdul Raheem R, Moosa S (2022). [Maldives STEPS Survey 2020–2021](https://health.gov.mv/storage/uploads/Z7wzRgwW/a5jpqu7v.pdf). Ministry of Health.
+5. KDIGO (2024). [Key Takeaways from the KDIGO 2024 CKD Guideline](https://kdigo.org/wp-content/uploads/2025/01/Key-Takeaways_KDIGO-2024-CKD-Guideline_People-Living-with-CKD.pdf).
+6. Atoll Times (July 2026). [President ratifies human organ transplantation law](https://atolltimes.mv/post/news/16619).
 
 </div>

@@ -40,7 +40,7 @@ excerpt: "ކިޑްނީގެ ބަލިތަކާއި، ޑަޔަލިސިސް އަދި 
 
 ރާއްޖޭގެ އެކި ކަންކޮޅުތަކުގައި ޑަޔަލިސިސްގެ ޚިދުމަތް ފުޅާކުރުމަށްޓަކައި ސަރުކާރުން ވަނީ ބޮޑެތި އިންވެސްޓްމަންޓްތަކެއް ކޮށްފައެވެ.
 
-ޖުލައި 2025 ގައި، ހުޅުމާލޭގައި 30 އެނދުގެ އައު ޑަޔަލިސިސް ސެންޓަރެއް ހުޅުވުނެވެ. ޖެނުއަރީ 2026 ގައި މިނިސްޓަރ އޮފް ހެލްތު އިޢުލާނުކުރެއްވި ގޮތުގައި، ވޭތުވެދިޔަ ދެ އަހަރު ދުވަހުގެ ތެރޭގައި ދިހަ ރަށެއްގައި ވަނީ ޑަޔަލިސިސްގެ ޚިދުމަތް ޤާއިމުކުރެވިފައެވެ. އޭގެ ފަހުން ވެސް ސަރަޙައްދީ މަރުކަޒުތަކަށް އިތުރު އިންވެސްޓްމަންޓްތައް ވަނީ ކުރެވިފައެވެ.
+ޖުލައި 2025 ގައި، ހުޅުމާލޭގައި 30 އެނދުގެ އައު ޑަޔަލިސިސް ސެންޓަރެއް ހުޅުވުނެވެ. ޖެނުއަރީ 2026 ގައި މިނިސްޓަރ އޮފް ހެލްތު އިޢުލާނުކުރެއްވި ގޮތުގައި، ވޭތުވެދިޔަ ދެ އަހަރު ދުވަހުގެ ތެރޭގައި ނުވަ ރަށެއްގައި ވަނީ ޑަޔަލިސިސްގެ ޚިދުމަތް ޤާއިމުކުރެވިފައެވެ. އޭގެ ފަހުން ވެސް ސަރަޙައްދީ މަރުކަޒުތަކަށް އިތުރު އިންވެސްޓްމަންޓްތައް ވަނީ ކުރެވިފައެވެ.
 
 މި އިންވެސްޓްމަންޓްތަކަކީ ބަލައިގަންނަންޖެހޭ މުހިންމު މަސައްކަތްތަކެކެވެ. ފަރުވާއަށްފަހު އެނބުރި އަމިއްލަ ރަށަށް ގޮސް، އާއިލާއާ ބައްދަލުވެ، ވަޒީފާއަށް ނުކުމެ، ނުވަތަ ހަމައެކަނި އަމިއްލަ އެނދުގައި ނިދާލުމުގެ ފުރުސަތު ލިބިގެންދާ ބަލިމީހަކަށް ނިސްބަތްކޮށް ބަލާއިރު، ޑަޔަލިސިސް ސެންޓަރެއްގެ އަގަކީ މާލީ ހިސާބުތަކަކުން އެކަނި ބަޔާންކޮށްދެވޭނެ އެއްޗަކަށްވުރެ މާ އަގުބޮޑު އެއްޗެކެވެ.
 
@@ -136,9 +136,10 @@ excerpt: "ކިޑްނީގެ ބަލިތަކާއި، ޑަޔަލިސިސް އަދި 
 
 1. Abdulla A, Shiham I, Davids MR (2023). [Global Dialysis Perspective: Maldives](https://pmc.ncbi.nlm.nih.gov/articles/PMC10695643/). *Kidney360*.
 2. The President's Office (27 July 2025). [President inaugurates Hulhumalé Dialysis Centre](https://presidency.gov.mv/Press/Article/34448).
-3. Abdul Raheem R, Moosa S (2022). [Maldives STEPS Survey 2020–2021](https://health.gov.mv/storage/uploads/Z7wzRgwW/a5jpqu7v.pdf). Ministry of Health.
-4. KDIGO (2024). [Key Takeaways from the KDIGO 2024 CKD Guideline](https://kdigo.org/wp-content/uploads/2025/01/Key-Takeaways_KDIGO-2024-CKD-Guideline_People-Living-with-CKD.pdf).
-5. Atoll Times (July 2026). [President ratifies human organ transplantation law](https://atolltimes.mv/post/news/16619).
+3. The Edition (5 January 2026). [39 new hospitals under construction across Maldives: Health Minister](https://edition.mv/news/47251).
+4. Abdul Raheem R, Moosa S (2022). [Maldives STEPS Survey 2020–2021](https://health.gov.mv/storage/uploads/Z7wzRgwW/a5jpqu7v.pdf). Ministry of Health.
+5. KDIGO (2024). [Key Takeaways from the KDIGO 2024 CKD Guideline](https://kdigo.org/wp-content/uploads/2025/01/Key-Takeaways_KDIGO-2024-CKD-Guideline_People-Living-with-CKD.pdf).
+6. Atoll Times (July 2026). [President ratifies human organ transplantation law](https://atolltimes.mv/post/news/16619).
 
 </div>
 
