@@ -88,7 +88,7 @@ Nevertheless, it demonstrates an important principle. High tobacco taxation and 
 
 ## Eight and a half million cigarettes
 
-In September 2026, approximately two months after the reduction in tobacco duties, the Maldives Customs Service announced the seizure of 8,527,480 cigarettes concealed in a sea freight shipment declared as general cargo at Malé Commercial Harbour.
+In September 2026, nearly three months after the reduction in tobacco duties, the Maldives Customs Service announced the seizure of 8,527,480 cigarettes concealed in a sea freight shipment declared as general cargo at Malé Commercial Harbour.
 
 To put that into perspective, that single shipment contained the equivalent of 426,374 packets of 20 cigarettes.
 
@@ -125,7 +125,7 @@ It recognises that the illicit tobacco trade frequently extends beyond national 
 
 India and Pakistan, among many other countries, have become Parties to the Protocol. The Maldives has not.
 
-I checked the United Nations Treaty Collection while preparing this article. As of 29 December 2026, the Maldives remains absent from the list of Parties.
+I checked the United Nations Treaty Collection while preparing this article. As of 31 December 2026, the Maldives remains absent from the list of Parties.
 
 Why?
 
@@ -206,6 +206,6 @@ When cigarettes become cheaper, the true price of tobacco does not necessarily c
 5. WHO. [Framework Convention on Tobacco Control](https://fctc.who.int/).
 6. WHO FCTC. [Protocol to Eliminate Illicit Trade in Tobacco Products](https://fctc.who.int/Publications/I/Item/9789241505246), including the negotiating history in Annex 2.
 7. United Nations Treaty Collection. [Status of the Protocol to Eliminate Illicit Trade in Tobacco Products](https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20IX/ix-4-a.en.pdf).
-8. MMTV. Customs seizes 8.5 million undeclared cigarettes at Malé port, September 2026.
+8. MMTV. [Customs seizes 8.5 million undeclared cigarettes at Malé port](https://en.mmtv.mv/12503), September 2026.
 
 </div>
