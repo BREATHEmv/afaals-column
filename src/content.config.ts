@@ -7,6 +7,8 @@ const posts = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      // series posts: "Series | Part 1: Title" shows as two lines, split at the first colon
+      seriesTitle: z.boolean().default(false),
       slug: z.string(),
       date: z.coerce.date(),
       updated: z.coerce.date().optional(),

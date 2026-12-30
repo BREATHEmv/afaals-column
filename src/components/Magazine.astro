@@ -1,4 +1,5 @@
 ---
+import PostTitle from './PostTitle.astro';
 /** The homepage layout: a photo lead, two more with photos, then an "Earlier" text index. Used on section pages too. */
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
@@ -35,7 +36,7 @@ const leadPic = lead && coverOf(lead);
               {i > 0 && <div class="rule" aria-hidden="true"></div>}
               <a class="pair-side" href={postUrl(p)} lang={p.data.lang} dir={isDv(p) ? 'rtl' : 'ltr'}>
                 <span class="lab">{label(p)}</span>
-                <h2 class="t">{p.data.title}</h2>
+                <h2 class="t"><PostTitle data={p.data} /></h2>
                 <p class="ex">{teaser(p.body, p.data.excerpt, lead.length === 1 ? 260 : 170)}</p>
                 <span class="meta">{dateLabel(p.data.date, p.data.lang)}</span>
               </a>
@@ -58,7 +59,7 @@ const leadPic = lead && coverOf(lead);
                   {g.map((p) => (
                     <a href={postUrl(p)} lang={p.data.lang} dir={isDv(p) ? 'rtl' : 'ltr'}>
                       <span class="lab">{label(p)}</span>
-                      <h2 class="t">{p.data.title}</h2>
+                      <h2 class="t"><PostTitle data={p.data} /></h2>
                       <span class="meta">{dateLabel(p.data.date, p.data.lang)}</span>
                     </a>
                   ))}
@@ -80,7 +81,7 @@ const leadPic = lead && coverOf(lead);
           {g.map((p) => (
             <a href={postUrl(p)} lang={p.data.lang} dir={isDv(p) ? 'rtl' : 'ltr'}>
               <span class="lab">{label(p)}</span>
-              <span class="t">{p.data.title}</span>
+              <span class="t"><PostTitle data={p.data} /></span>
               <span class="meta">{dateLabel(p.data.date, p.data.lang)}</span>
             </a>
           ))}

@@ -1,0 +1,7 @@
+---
+// Title of a post. Series posts (front matter `seriesTitle: true`) are written "Series | Part 1: Title":
+// the part before the first colon goes on its own, slightly smaller line, and the colon is dropped.
+const { data } = Astro.props;
+const at = data.seriesTitle ? data.title.indexOf(': ') : -1;
+---
+{at > 0 ? <><span class="series-line">{data.title.slice(0, at)}</span>{' '}<span class="series-main">{data.title.slice(at + 2)}</span></> : data.title}

@@ -1,5 +1,6 @@
 ---
 title: "The Price of Tobacco | Part 1: When WHO Becomes the Scapegoat"
+seriesTitle: true
 slug: the-price-of-tobacco-when-who-becomes-the-scapegoat
 date: 2027-01-01T09:00:00+05:00
 author: Ahmed Afaal

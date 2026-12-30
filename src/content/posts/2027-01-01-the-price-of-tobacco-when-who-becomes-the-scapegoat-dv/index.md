@@ -1,5 +1,6 @@
 ---
 title: "ދުންފަތުގެ އަގު | 1 ވަނަ ބައި: ޤުރުބާން ކުރެވުނު ކަންބަޅިއަކީ ޑަބްލިޔުއެޗްއޯ!"
+seriesTitle: true
 slug: the-price-of-tobacco-when-who-becomes-the-scapegoat-dv
 date: 2027-01-01T09:00:00+05:00
 author: އަޙްމަދު އަފްޢާލް

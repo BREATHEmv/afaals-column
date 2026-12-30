@@ -392,3 +392,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .post[lang=dv] .body .photo-pair .pair-cap{font-size:16px;line-height:1.7}
 .post[lang=dv] .body .photo-pair .pair-cap strong{font-family:'MV Waheed','Noto Sans Thaana',sans-serif;font-weight:400;font-size:18px}
 @media(max-width:640px){.body .photo-pair{grid-template-columns:1fr}}
+/* Series titles: series name and part on a slightly smaller first line, the article's own title below */
+.series-line,.series-main{display:block}
+.series-line{font-size:.68em;line-height:1.25;margin-bottom:.28em;color:var(--soft)}
+[lang=dv] .series-line{line-height:1.6;margin-bottom:.1em}
