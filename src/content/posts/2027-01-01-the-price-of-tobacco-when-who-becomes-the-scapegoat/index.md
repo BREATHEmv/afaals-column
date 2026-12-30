@@ -47,7 +47,7 @@ This is perhaps the most important question that remains unanswered publicly.
 
 When the local media sought clarification from the WHO Maldives office regarding the government's claim, WHO reportedly directed the enquiries to the Ministry of Health. That response neither confirms nor denies the government's assertion.
 
-I have yet to come across a publicly available WHO technical report explicitly recommending that the Maldives reduce its cigarette duty from MVR 8 to MVR 4.
+I have yet to come across a publicly available WHO technical report explicitly recommending that the Maldives reduce its cigarette duty from MVR 8 to MVR 4. I have also written to the WHO office in the Maldives about this myself, and have not yet received a reply.
 
 Having worked in public health for much of my professional life, I am familiar with the distinction between undertaking an economic modelling exercise that examines different taxation scenarios and formally recommending a reduction in tobacco taxation as a public health intervention.
 

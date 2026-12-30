@@ -1,5 +1,6 @@
 ---
-title: "Beyond Kaani | Building a More Resilient Maldives"
+title: "Beyond Kaani | Part IV: Building a More Resilient Maldives"
+seriesTitle: true
 slug: beyond-kaani-building-a-more-resilient-maldives
 date: 2026-12-24T08:30:00+05:00
 author: Ahmed Afaal

@@ -1,5 +1,6 @@
 ---
-title: "ކާނި ތޫފާނަށް ފަހު | ކާރިސާ ތަކުގެ އިޤްތިޞާދީ ގެއްލުން"
+title: "ކާނި ތޫފާނަށް ފަހު | 3 ވަނަ ބައި: ކާރިސާ ތަކުގެ އިޤްތިޞާދީ ގެއްލުން"
+seriesTitle: true
 slug: beyond-kaani-the-economics-of-maldivian-weather-disasters-dv
 date: 2026-12-21T08:30:00+05:00
 author: އަޙްމަދު އަފްޢާލް
