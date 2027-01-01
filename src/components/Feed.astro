@@ -1,4 +1,5 @@
 ---
+import PostTitle from './PostTitle.astro';
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { postUrl, dateLabel } from '../lib';
@@ -38,7 +39,7 @@ const tones = ['tone-sand', 'tone-chestnut', 'tone-apricot', 'tone-white'];
             {group.map((p) => (
               <a class="block-lang" href={postUrl(p)} lang={p.data.lang} dir={p.data.lang === 'dv' ? 'rtl' : 'ltr'}>
                 <small>{p.data.categoryLabel ?? p.data.category} · {dateLabel(p.data.date, p.data.lang)}</small>
-                <h2>{p.data.title}</h2>
+                <h2><PostTitle data={p.data} /></h2>
                 <span class="go">{p.data.lang === 'dv' ? 'ކިޔާލާ' : 'Read'}</span>
               </a>
             ))}

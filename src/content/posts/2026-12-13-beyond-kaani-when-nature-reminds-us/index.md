@@ -1,5 +1,6 @@
 ---
-title: "Beyond Kaani | When Nature Reminds Us"
+title: "Beyond Kaani | Part I: When Nature Reminds Us"
+seriesTitle: true
 slug: beyond-kaani-when-nature-reminds-us
 date: 2026-12-13T15:00:00+05:00
 author: Ahmed Afaal

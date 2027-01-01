@@ -5,7 +5,7 @@ Source for afaal.net (moving from the old WordPress blog at ahmedafaal.net), bui
 ## Adding a post
 
 Each post is a folder in `src/content/posts/` named `YYYY-MM-DD-slug/`, holding `index.md` and its photos.
-Front matter fields: `title`, `slug`, `date`, `lang` (`en` or `dv`), `category`, `tags`, `cover`, `coverCaption`,
+Front matter fields: `title`, `seriesTitle: true` (for "Series | Part 1: Title", shown on two lines), `slug`, `date`, `lang` (`en` or `dv`), `category`, `tags`, `cover`, `coverCaption`,
 and optionally `audio` (narration) and `video`. Dhivehi posts (`lang: dv`) render right to left in Faruma / MV Waheed.
 
 Post URLs keep the old WordPress pattern, `/YYYY/MM/DD/slug/`, so existing links keep working.

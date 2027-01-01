@@ -1,5 +1,6 @@
 ---
-title: "ކާނި ތޫފާނަށް ފަހު | ޤުދުރަތުން ކޮށްދޭ ހަނދާން"
+title: "ކާނި ތޫފާނަށް ފަހު | 1 ވަނަ ބައި: ޤުދުރަތުން ކޮށްދޭ ހަނދާން"
+seriesTitle: true
 slug: beyond-kaani-when-nature-reminds-us-dv
 date: 2026-12-13T15:00:00+05:00
 author: އަޙްމަދު އަފްޢާލް

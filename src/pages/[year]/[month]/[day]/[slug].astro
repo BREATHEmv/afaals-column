@@ -1,4 +1,5 @@
 ---
+import PostTitle from '../../../../components/PostTitle.astro';
 import { getCollection, render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../../../layouts/Base.astro';
@@ -52,7 +53,7 @@ const description = d.excerpt ?? (plain.length > 180 ? plain.slice(0, plain.last
         {sectionUrl
           ? <a class="kicker" href={sectionUrl}>{d.categoryLabel ?? d.category}</a>
           : <span class="kicker">{d.categoryLabel ?? d.category}</span>}
-        <h1>{d.title}</h1>
+        <h1><PostTitle data={d} /></h1>
       </div>
       <div class="meta">
         <span>{d.author}</span>
@@ -72,13 +73,13 @@ const description = d.excerpt ?? (plain.length > 180 ? plain.slice(0, plain.last
         {d.audio && <audio controls preload="none" src={d.audio} style="width:100%;margin:0 0 24px"></audio>}
         <div class="body"><Content /></div>
         {d.tags.length > 0 && <ul class="tags">{d.tags.map((t) => <li><span>{t}</span></li>)}</ul>}
-        {next && <a class="next" href={postUrl(next)}><small>{dv ? `${d.categoryLabel ?? d.category}: ދެން ކިޔާލާ` : `Next in ${d.category}`}</small><strong>{next.data.title}</strong></a>}
+        {next && <a class="next" href={postUrl(next)}><small>{dv ? `${d.categoryLabel ?? d.category}: ދެން ކިޔާލާ` : `Next in ${d.category}`}</small><strong><PostTitle data={next.data} /></strong></a>}
       </div>
       <aside class="post-side" aria-label={dv ? 'މި ލިޔުމާ ބެހޭ' : 'About this article'}>
         {other && (
           <a class="box other" href={postUrl(other)} lang={other.data.lang} dir={other.data.lang === 'dv' ? 'rtl' : 'ltr'}>
             <span class="lab">{other.data.lang === 'dv' ? 'ދިވެހިން ކިޔާލާ' : 'Read in English'}</span>
-            <span class="t">{other.data.title}</span>
+            <span class="t"><PostTitle data={other.data} /></span>
           </a>
         )}
         {related.length > 0 && (
@@ -87,7 +88,7 @@ const description = d.excerpt ?? (plain.length > 180 ? plain.slice(0, plain.last
             {related.map((r) => (
               <a class="mini" href={postUrl(r.post)}>
                 <span class="pic">{r.cover && <Image src={r.cover} alt="" widths={[144]} sizes="72px" />}</span>
-                <span class="t">{r.post.data.title}</span>
+                <span class="t"><PostTitle data={r.post.data} /></span>
               </a>
             ))}
           </div>

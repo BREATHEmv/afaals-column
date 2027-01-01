@@ -1,5 +1,6 @@
 ---
-title: "Beyond Kaani | The Economics of Maldivian Weather Disasters"
+title: "Beyond Kaani | Part III: The Economics of Maldivian Weather Disasters"
+seriesTitle: true
 slug: beyond-kaani-the-economics-of-maldivian-weather-disasters
 date: 2026-12-21T08:30:00+05:00
 author: Ahmed Afaal
