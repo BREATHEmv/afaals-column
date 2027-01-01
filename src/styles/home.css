@@ -1,0 +1,20 @@
+/* Homepage: main article, section covers under it, newest articles beside it.
+   The covers stretch, so both columns always end together whatever the title lengths. */
+.home .front{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:36px 40px;padding-top:36px;padding-bottom:48px}
+.home .front .second{grid-column:2;grid-row:1/3}
+.home .front .meta{margin-bottom:0}
+.home .covers{grid-column:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:24px 20px;border-top:2px solid var(--ink);padding-top:24px}
+.home .covers a{display:flex;flex-direction:column}
+.home .cover-pic{position:relative;display:block;flex:1 1 170px;overflow:hidden;border-radius:6px;background:var(--tint);margin-bottom:10px}
+.home .cover-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.home .covers a:hover img{transform:scale(1.04)}
+.home .covers .count{position:absolute;top:10px;left:10px;padding:5px 11px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;line-height:1.3}
+.home .covers .t{font-size:20px;line-height:1.3}
+.home .covers .dvh{align-self:flex-start;font-size:16px;line-height:1.7;color:var(--soft)}
+@media(max-width:980px){
+  .home .front{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .home .front .second{grid-column:1;grid-row:auto}
+  .home .cover-pic{flex:none;aspect-ratio:4/3}
+}
+@media(max-width:600px){.home .covers{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.home .covers .t{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.home .cover-pic img{transition:none}}
