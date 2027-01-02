@@ -137,7 +137,7 @@ Those are questions worth exploring in their own right.
 
 <div class="series-note">
 
-In Part 2 of *The Price of Tobacco*, *Whose Language Are We Speaking?*, I will explore the relationship between tobacco taxation and illicit trade, the arguments long advanced by the tobacco industry, and a particularly interesting chapter in the Maldives' own involvement in the development of an international agreement we have yet to join.
+In Part 2 of *The Price of Tobacco*, [*Whose Language Are We Speaking?*](/2027/01/03/the-price-of-tobacco-whose-language-are-we-speaking/), I will explore the relationship between tobacco taxation and illicit trade, the arguments long advanced by the tobacco industry, and a particularly interesting chapter in the Maldives' own involvement in the development of an international agreement we have yet to join.
 
 </div>
 
