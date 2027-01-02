@@ -1,0 +1,64 @@
+/* Section pages, in the style of the homepage. */
+.section-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;align-items:start;padding-top:40px;padding-bottom:28px}
+.section-head.with-mark{grid-template-columns:170px repeat(2,minmax(0,1fr));column-gap:40px}
+.section-head .mark{width:170px;height:auto;display:block;grid-row:1/3}
+.section-head h1{font:500 clamp(40px,5vw,64px)/1.25 'Newsreader',Georgia,serif;letter-spacing:-.02em;margin:0 0 8px}
+.section-head [lang=dv] h1{font-family:'MV Waheed','Noto Sans Thaana',sans-serif;font-weight:400;font-size:clamp(32px,3.9vw,50px);line-height:1.6;letter-spacing:0;color:var(--chest)}
+.section-head p{margin:0;max-width:60ch;color:var(--soft);text-wrap:pretty}
+.section-head [lang=dv] p{font-size:18px;line-height:1.9}
+.section-head .count{justify-self:start;padding:5px 13px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;line-height:1.4}
+
+/* The main picture stretches so the main article ends with the two beside it, up to a limit so it keeps its sides. */
+.section-front .meta{margin-bottom:0}
+.section-front .top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;border-top:2px solid var(--ink);padding:28px 0 48px}
+.section-front .top.single{grid-template-columns:minmax(0,1fr)}
+.section-front .top .lead{container-type:inline-size}
+.section-front .top .lead .pic{position:relative;flex:1000 0 auto;max-height:84cqw}
+.section-front .top .lead .pair{flex:1 0 auto}
+.section-front .top:not(.single) .lead .pic img{position:absolute;inset:0}
+.section-front .second .pic{aspect-ratio:16/9}
+.section-front .second .t{font-size:21px}
+.section-front .second article+article{padding-top:24px}
+.section-front .second{gap:24px}
+.section-front .pic img{transition:transform .6s}
+.section-front article:hover .pic img{transform:scale(1.03)}
+
+/* Earlier articles: picture tiles that always fill the row, whatever their number. */
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 28px;padding:24px 0 32px}
+.tiles article{grid-column:span 2;display:flex;flex-direction:column;gap:16px}
+.tiles article.wide{grid-column:span 3}
+.home .tiles .pic{aspect-ratio:16/9}
+.home .tiles .t{font-size:22px}
+.home .tiles [lang=dv] .t{font-size:19px}
+.tiles .langs{display:flex;flex-direction:column;gap:12px}
+.tiles .langs a{display:flex;flex-direction:column;gap:8px}
+.tiles .langs a+a{border-top:1px solid var(--rule);padding-top:12px}
+.tiles .wide .langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tiles .wide .langs a+a{border-top:0;padding-top:0;border-inline-end:1px solid var(--rule);padding-inline-end:20px}
+.tiles.one article{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:center}
+.home .tiles.one .t{font-size:clamp(24px,2.6vw,34px)}
+.home .tiles.one [lang=dv] .t{font-size:clamp(20px,2vw,26px)}
+.tiles.one .langs,.tiles.one .langs a+a{gap:20px;padding-top:0}
+.tiles.one .langs a+a{padding-top:20px;gap:8px}
+
+/* Other sections: the homepage covers in one row. */
+.home.others{padding-top:8px;padding-bottom:56px}
+.home.others .covers{grid-template-columns:repeat(5,minmax(0,1fr));border-top:0;padding-top:20px}
+.home.others .cover-pic{flex:none;aspect-ratio:4/3}
+@media(max-width:980px){
+  .section-front .top{grid-template-columns:minmax(0,1fr)}
+  .section-front .top .lead .pic{flex:none;max-height:none}
+  .section-front .top .lead .pair{flex:none}
+  .home.others{overflow:hidden}
+  .home.others .covers{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
+  .home.others .covers::-webkit-scrollbar{display:none}
+  .home.others .covers a{flex:0 0 min(62vw,240px);scroll-snap-align:start}
+}
+@media(max-width:760px){
+  .section-head,.section-head.with-mark{grid-template-columns:minmax(0,1fr);padding-top:24px}
+  .section-head .mark{width:130px;grid-row:auto}
+  .tiles article,.tiles article.wide{grid-column:1/-1}
+  .tiles.one article{display:flex;gap:16px;align-items:stretch}
+}
+@media(max-width:400px){.tiles .wide .langs{grid-template-columns:minmax(0,1fr)}.tiles .wide .langs a+a{border:0;border-top:1px solid var(--rule);padding:12px 0 0}}
+@media(prefers-reduced-motion:reduce){.section-front .pic img{transition:none}}

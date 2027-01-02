@@ -1,0 +1,12 @@
+---
+/** The homepage's section covers as one row, at the foot of a section page. */
+import type { CollectionEntry } from 'astro:content';
+import Covers from './Covers.astro';
+import '../styles/home.css';
+import '../styles/section.css';
+interface Props { groups: CollectionEntry<'posts'>[][]; except: string }
+---
+<section class="wrap home others" aria-labelledby="others-h">
+  <div class="sec-h"><h2 id="others-h">Other sections</h2></div>
+  <Covers {...Astro.props} />
+</section>

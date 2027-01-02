@@ -2,16 +2,10 @@
 /** The homepage: the main article with one cover picture per section under it, and the newest articles beside it. */
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
+import Covers from './Covers.astro';
 import PostTitle from './PostTitle.astro';
 import { groupPosts } from '../groups';
 import { postUrl, dateLabel, teaser } from '../lib';
-import { issues } from '../data/khabaru';
-import healthcare from '../content/posts/2023-11-28-empowering-patients-in-healthcare-a-path-to-informed-decision-making-and-improved-outcomes/patient-family-nurse.jpg';
-import tobacco from '../content/posts/2026-05-31-whose-responsibility-is-law-enforcement/cafe-no-smoking.jpg';
-import kaani from '../content/posts/2026-12-24-beyond-kaani-building-a-more-resilient-maldives/ruined-houses-cover.jpg';
-import running from '../content/posts/2026-12-19-i-said-yes-then-i-asked-how-far/i-said-yes-finish-line.jpg';
-import ujaala from '../images/sections/ujaala-ukulhas.jpg';
-import khabaru from '../images/sections/sarukaaruge-khabaru.jpg';
 import '../styles/home.css';
 
 type Post = CollectionEntry<'posts'>;
@@ -26,19 +20,6 @@ const posOf = (g: Post[]) => { const pos = g.find((p) => p.data.cover)?.data.cov
 const dir = (p: Post) => (p.data.lang === 'dv' ? 'rtl' : 'ltr');
 const label = (p: Post) => p.data.categoryLabel ?? p.data.category;
 
-// One tile per section. A translated article counts once. A new section needs one line here.
-const articles = (category: string) => {
-  const n = groups.filter((g) => g[0].data.category === category).length;
-  return `${n} ${n === 1 ? 'article' : 'articles'}`;
-};
-const sections = [
-  { url: '/healthcare/', en: 'Healthcare', dv: 'ޞިއްޙަތު', pic: healthcare, pos: 'center 30%', count: articles('Healthcare') },
-  { url: '/tobacco-control/', en: 'Tobacco Control', dv: 'ދުންފަތު ކޮންޓްރޯލް', pic: tobacco, pos: '60% center', count: articles('Tobacco Control') },
-  { url: '/beyond-kaani/', en: 'Beyond Kaani', dv: 'ކާނި ތޫފާނަށް ފަހު', pic: kaani, pos: 'center', count: articles('Beyond Kaani') },
-  { url: '/ujaala-ukulhas/', en: 'Ujaala Ukulhas', dv: 'އުޖާލާ އުކުޅަސް', pic: ujaala, pos: 'center', count: articles('Ujaala Ukulhas') },
-  { url: '/random-thoughts/', en: 'Random Thoughts', dv: 'ޚިޔާލުތައް', pic: running, pos: 'center 66%', count: articles('Random thoughts') },
-  { url: '/sarukaaruge-khabaru/', en: 'The 1940s Archive', dv: 'ސަރުކާރުގެ ޚަބަރު', pic: khabaru, pos: 'center top', count: `${issues.length} issues` },
-];
 const leadPic = lead && coverOf(lead);
 ---
 {lead && (
@@ -63,18 +44,7 @@ const leadPic = lead && coverOf(lead);
         ))}
       </div>
     </article>
-    <nav class="covers" aria-label="Sections with pictures">
-      {sections.map((s) => (
-        <a href={s.url}>
-          <span class="cover-pic">
-            <Image src={s.pic} style={`object-position:${s.pos}`} alt="" widths={[400, 700]} sizes="(max-width: 980px) 50vw, 280px" />
-            <span class="count">{s.count}</span>
-          </span>
-          <span class="t">{s.en}</span>
-          <span class="dvh" lang="dv" dir="rtl">{s.dv}</span>
-        </a>
-      ))}
-    </nav>
+    <Covers groups={groups} />
     <aside class="second" aria-label="Recent articles">
       {recent.map((g) => {
         const pic = coverOf(g);
