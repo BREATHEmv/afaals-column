@@ -1,0 +1,34 @@
+---
+// One page for every section in src/data/sections.ts that has articles.
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SectionFront from '../components/SectionFront.astro';
+import OtherSections from '../components/OtherSections.astro';
+import { groupPosts } from '../groups';
+import { sections, sectionCount } from '../data/sections';
+
+export function getStaticPaths() {
+  return sections.filter((s) => s.category).map((s) => ({ params: { section: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const groups = groupPosts(await getCollection('posts', (p) => !p.data.draft));
+---
+<Base title={`${s.en} · Afaal's Column`} description={s.description}>
+  <header class:list={['wrap', 'section-head', { 'with-mark': s.mark }]}>
+    {s.mark && <Image class="mark" src={s.mark} alt={`${s.en} logo`} widths={[200, 400]} sizes="170px" />}
+    <div class="sh-en" lang="en" dir="ltr">
+      <h1>{s.en}</h1>
+      <p>{s.introEn}</p>
+    </div>
+    <div class="sh-dv" lang="dv" dir="rtl">
+      <h1>{s.dv}</h1>
+      <p>{s.introDv}</p>
+    </div>
+    <span class="count">{sectionCount(s, groups)}</span>
+  </header>
+  <main class="home section-front">
+    <SectionFront groups={groups.filter((g) => g[0].data.category === s.category)} />
+  </main>
+  <OtherSections groups={groups} except={s.slug} />
+</Base>

@@ -1,0 +1,20 @@
+---
+/** One cover picture per section, with its number of articles. `except` leaves out the section you are in. */
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { sections, sectionCount } from '../data/sections';
+interface Props { groups: CollectionEntry<'posts'>[][]; except?: string }
+const { groups, except } = Astro.props;
+---
+<nav class="covers" aria-label="Sections with pictures">
+  {sections.filter((s) => s.slug !== except).map((s) => (
+    <a href={`/${s.slug}/`}>
+      <span class="cover-pic">
+        <Image src={s.pic} style={`object-position:${s.pos}`} alt="" widths={[400, 700]} sizes="(max-width: 980px) 50vw, 280px" />
+        <span class="count">{sectionCount(s, groups)}</span>
+      </span>
+      <span class="t">{s.en}</span>
+      <span class="dvh" lang="dv" dir="rtl">{s.dv}</span>
+    </a>
+  ))}
+</nav>
